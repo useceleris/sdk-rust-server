@@ -130,7 +130,7 @@ pub(crate) fn channel_reference_rule(reference: &str) -> Option<&'static str> {
     }
 
     if reference.len() > MAXIMUM_CHANNEL_REFERENCE_LENGTH {
-        return Some("Must be at most 255 characters");
+        return Some("Must be at most 128 characters");
     }
 
     let permitted = |byte: u8| byte.is_ascii_alphanumeric() || byte == b'-' || byte == b'_';

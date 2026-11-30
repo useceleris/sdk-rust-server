@@ -11,4 +11,4 @@ pub(crate) const MAXIMUM_TIMESTAMP: u128 = 253_402_300_799_999;
 pub(crate) const MAXIMUM_REPLAY_LOOKBACK: Duration = Duration::from_millis(4_294_967_295);
 
 /// The longest channel reference that the server accepts, in bytes.
-pub(crate) const MAXIMUM_CHANNEL_REFERENCE_LENGTH: usize = 255;
+pub(crate) const MAXIMUM_CHANNEL_REFERENCE_LENGTH: usize = 128;

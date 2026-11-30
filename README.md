@@ -69,7 +69,7 @@ Authenticate and authorize the user before you choose their claims. Never sign p
 
 | Field         | Values                                                                                                       | `Claims::new` gives |
 | ------------- | ------------------------------------------------------------------------------------------------------------ | ------------------- |
-| `channels`    | `ChannelScope::All`, or `ChannelScope::Restricted(references)`: 1 to 255 ASCII letters, digits, `-` or `_`   | (required)          |
+| `channels`    | `ChannelScope::All`, or `ChannelScope::Restricted(references)`: 1 to 128 ASCII letters, digits, `-` or `_`   | (required)          |
 | `permissions` | `SegmentPermissions::All { read, write }`, or `SegmentPermissions::Restricted(segments)`. No segments gives no access | (required) |
 | `reference`   | The identity that peers see in deliveries and presence. It must not be empty and must not contain a colon, CR or LF | `None`        |
 | `replay`      | `Replay::None`, `Replay::Backlog` for all the history that the server keeps, or `Replay::Lookback(duration)` in whole milliseconds, 0 to 4294967295 | `Replay::None` |

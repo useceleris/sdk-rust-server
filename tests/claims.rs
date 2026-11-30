@@ -152,8 +152,8 @@ fn claims_are_validated() {
             "Invalid claims. channels[0]: Must contain only ASCII letters, digits, hyphens (-) or underscores (_).",
         ),
         (
-            Claims::new(channels(&[&"x".repeat(256)]), all_permissions()),
-            "Invalid claims. channels[0]: Must be at most 255 characters.",
+            Claims::new(channels(&[&"x".repeat(129)]), all_permissions()),
+            "Invalid claims. channels[0]: Must be at most 128 characters.",
         ),
         (
             Claims::new(
@@ -276,7 +276,7 @@ fn every_failure_is_named_in_order_without_its_value() {
 fn valid_claims_across_their_range() {
     let valid = [
         Claims::new(
-            channels(&["aZ09-_", &"x".repeat(255), "x"]),
+            channels(&["aZ09-_", &"x".repeat(128), "x"]),
             SegmentPermissions::Restricted(Vec::new()),
         ),
         Claims::new(
