@@ -15,7 +15,7 @@ The only seam is `SignerOptions::clock`, so that tests fix the timestamp.
 ## Signing
 
 - `token_payload` writes the token payload by hand. It writes the keys in the reference order and escapes text exactly as `JSON.stringify` does. Never use a JSON library for the payload: their escapes can differ.
-- The digest is HMAC-SHA512 of the base64 payload text, keyed with the signing secret. The signature is base64 of the client id, a colon and the lowercase hexadecimal digest.
+- The digest is HMAC-SHA256 of the base64 payload text, keyed with the signing secret. The signature is base64 of the client id, a colon and the lowercase hexadecimal digest.
 - Rust text is always valid UTF-8, so the signed bytes are always the text that the caller gave (D-003). Where the reference refuses unpaired surrogates, only the rules for empty text remain.
 - `Claims` has no default, and its channels and permissions are not optional. Unrestricted access is never granted by omission (AUTH-02).
 - Sign again for each attempt, with a new timestamp (D-001). Never cache or backdate credentials.

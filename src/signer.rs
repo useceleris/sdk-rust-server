@@ -5,7 +5,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use hmac::{Hmac, KeyInit, Mac};
-use sha2::Sha512;
+use sha2::Sha256;
 use useceleris_client::{CelerisError, Credentials};
 
 use crate::claims::Claims;
@@ -45,7 +45,7 @@ impl fmt::Debug for SignerOptions {
 #[derive(Clone)]
 pub struct Signer {
     client_id: String,
-    keyed_hash: Hmac<Sha512>,
+    keyed_hash: Hmac<Sha256>,
     clock: Arc<dyn Fn() -> SystemTime + Send + Sync>,
 } // end struct Signer
 
@@ -56,7 +56,7 @@ impl Signer {
     pub fn new(options: SignerOptions) -> Result<Signer, CelerisError> {
         validate_signer_options(&options.client_id, &options.signing_secret)?;
 
-        let keyed_hash = Hmac::<Sha512>::new_from_slice(options.signing_secret.as_bytes())
+        let keyed_hash = Hmac::<Sha256>::new_from_slice(options.signing_secret.as_bytes())
             .map_err(|_| {
                 CelerisError::Configuration(
                     "Invalid signer options. signing_secret: Must be a usable HMAC key.".to_owned(),
