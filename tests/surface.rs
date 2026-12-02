@@ -104,3 +104,74 @@ fn the_public_types_implement_their_traits() {
 
     assert_eq!(replay, copied);
 } // end fn the_public_types_implement_their_traits
+
+// HTTPPUB-01: the publisher, only with the `http-publish` feature.
+#[cfg(feature = "http-publish")]
+#[test]
+fn the_publisher_surface_is_pinned() {
+    use useceleris_server::{
+        HttpPublishError, HttpPublishRequest, HttpPublishResult, Publisher, PublisherOptions,
+    };
+
+    let clock: Option<Arc<dyn Fn() -> SystemTime + Send + Sync>> = Some(Arc::new(SystemTime::now));
+
+    let options = PublisherOptions {
+        client_id: "synthetic-client".to_owned(),
+        signing_secret: "synthetic-secret".to_owned(),
+        clock,
+        app_id: "app_0123456789abcdef0123456789abcdef".to_owned(),
+        base_url: Some("http://127.0.0.1:9".to_owned()),
+    };
+
+    let new: fn(PublisherOptions) -> Result<Publisher, HttpPublishError> = Publisher::new;
+    let publisher = new(options).unwrap();
+
+    let request = HttpPublishRequest {
+        channel: "room-1".to_owned(),
+        segment: "chat".to_owned(),
+        payload: b"hello".to_vec(),
+        message_id: Some("message-1".to_owned()),
+        reference: Some("billing".to_owned()),
+    };
+
+    let _publish = publisher.http_publish(request);
+
+    let result = HttpPublishResult {
+        message_id: "message-1".to_owned(),
+        timestamp: "2026-11-14T12:00:00Z".to_owned(),
+    };
+
+    let errors = |error: HttpPublishError| match error {
+        HttpPublishError::Configuration(error) => error.to_string(),
+        HttpPublishError::Refused {
+            status,
+            server_message,
+            retry_after_seconds,
+        } => format!("{status} {server_message:?} {retry_after_seconds:?}"),
+        HttpPublishError::InvalidAnswer => String::new(),
+        HttpPublishError::Transport(error) => error.to_string(),
+        _ => String::new(),
+    };
+
+    let _ = (result, errors);
+} // end fn the_publisher_surface_is_pinned
+
+#[cfg(feature = "http-publish")]
+#[test]
+fn the_publisher_types_implement_their_traits() {
+    use useceleris_server::{
+        HttpPublishError, HttpPublishRequest, HttpPublishResult, Publisher, PublisherOptions,
+    };
+
+    fn assert_value<Value: Clone + std::fmt::Debug + PartialEq + Eq + Send + Sync + 'static>() {}
+
+    fn assert_handle<Value: Clone + std::fmt::Debug + Send + Sync + 'static>() {}
+
+    fn assert_error<Value: std::error::Error + Send + Sync + 'static>() {}
+
+    assert_value::<HttpPublishRequest>();
+    assert_value::<HttpPublishResult>();
+    assert_handle::<Publisher>();
+    assert_handle::<PublisherOptions>();
+    assert_error::<HttpPublishError>();
+} // end fn the_publisher_types_implement_their_traits

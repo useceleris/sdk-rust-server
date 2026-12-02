@@ -1,6 +1,7 @@
 //! The signing secret never leaves a trusted server: the crate has no way to
-//! print or log, forbids unsafe code, and depends only on the signing crates
-//! and the client (AUTH-05).
+//! print or log, forbids unsafe code, and depends only on the signing crates,
+//! the client and, behind the `http-publish` feature, the HTTP client and
+//! `serde_json` (AUTH-05).
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -74,10 +75,34 @@ fn the_runtime_dependencies_are_pinned() {
         .and_then(|rest| rest.split("\n[").next())
         .unwrap();
 
-    let names: Vec<&str> = section
+    let dependencies: Vec<(&str, &str)> = section
         .lines()
-        .filter_map(|line| line.split_once('=').map(|(name, _)| name.trim()))
+        .filter_map(|line| line.split_once('=').map(|(name, rest)| (name.trim(), rest)))
         .collect();
 
-    assert_eq!(names, ["base64", "hmac", "sha2", "useceleris-client"]);
+    let names: Vec<&str> = dependencies.iter().map(|(name, _)| *name).collect();
+
+    assert_eq!(
+        names,
+        [
+            "base64",
+            "hmac",
+            "reqwest",
+            "serde_json",
+            "sha2",
+            "useceleris-client"
+        ]
+    );
+
+    // Only the http-publish feature, which is off by default, brings reqwest and
+    // serde_json.
+    let optional: Vec<&str> = dependencies
+        .iter()
+        .filter(|(_, rest)| rest.contains("optional = true"))
+        .map(|(name, _)| *name)
+        .collect();
+
+    assert_eq!(optional, ["reqwest", "serde_json"]);
+    assert!(manifest.contains("http-publish = [\"dep:reqwest\", \"dep:serde_json\"]"));
+    assert!(!manifest.contains("default = ["));
 } // end fn the_runtime_dependencies_are_pinned

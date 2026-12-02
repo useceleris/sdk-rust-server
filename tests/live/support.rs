@@ -49,7 +49,7 @@ pub fn setting(name: &str) -> String {
     }
 
     panic!(
-        "{name} is not set. Put CELERIS_WS_URL, CELERIS_CLIENT_ID and CELERIS_SIGNING_SECRET in the crate's .env file (git ignores it) or in the environment."
+        "{name} is not set. Put CELERIS_WS_URL, CELERIS_APP_ID, CELERIS_CLIENT_ID and CELERIS_SIGNING_SECRET in the crate's .env file (git ignores it) or in the environment."
     );
 } // end fn setting
 
@@ -85,6 +85,19 @@ pub fn websocket_url() -> String {
 
     url
 } // end fn websocket_url
+
+/// The HTTP URL of the realtime service: `CELERIS_WS_URL` with `http` for
+/// `ws` and `https` for `wss`.
+#[cfg(feature = "http-publish")]
+pub fn http_base_url() -> String {
+    let url = websocket_url();
+
+    match url.split_once("://") {
+        Some(("wss", rest)) => format!("https://{rest}"),
+        Some((_, rest)) => format!("http://{rest}"),
+        None => url,
+    }
+} // end fn http_base_url
 
 /// The qualification credentials. A test can change them.
 pub fn signer_options() -> SignerOptions {

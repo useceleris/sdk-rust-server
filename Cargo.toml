@@ -3,7 +3,7 @@ name = "useceleris-server"
 version = "1.0.1"
 edition = "2024"
 rust-version = "1.88"
-description = "Server SDK for Celeris realtime channels: signs connection credentials on a trusted server."
+description = "Server SDK for Celeris realtime channels: signs connection credentials and publishes over HTTP on a trusted server."
 license = "Apache-2.0"
 repository = "https://github.com/useceleris/sdk-rust-server"
 homepage = "https://useceleris.com/docs/sdks/rust"
@@ -24,9 +24,19 @@ exclude = [
   "CONVENTIONS.md",
 ]
 
+[package.metadata.docs.rs]
+features = ["http-publish"]
+
+[features]
+# Adds `Publisher`, which sends a message over HTTP. It brings `reqwest` and
+# `serde_json`.
+http-publish = ["dep:reqwest", "dep:serde_json"]
+
 [dependencies]
 base64 = "0.23"
 hmac = "0.13"
+reqwest = { version = "0.12", optional = true, default-features = false, features = ["rustls-tls-native-roots"] }
+serde_json = { version = "1", optional = true }
 sha2 = "0.11"
 useceleris-client = "1"
 
@@ -43,6 +53,11 @@ tokio = { version = "1", features = [
   "io-util",
   "sync",
 ] }
+
+[[test]]
+name = "http_publish"
+path = "tests/http_publish.rs"
+required-features = ["http-publish"]
 
 # The live suites run only when named: `make live`.
 [[test]]

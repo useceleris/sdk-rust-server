@@ -83,18 +83,7 @@ impl Signer {
     pub fn sign(&self, claims: &Claims) -> Result<Credentials, CelerisError> {
         validate_claims(claims)?;
 
-        let timestamp = (self.clock)()
-            .duration_since(UNIX_EPOCH)
-            .map(|elapsed| elapsed.as_millis())
-            .unwrap_or(0);
-
-        if !(1..=MAXIMUM_TIMESTAMP).contains(&timestamp) {
-            return Err(CelerisError::Configuration(
-                "Invalid timestamp from clock. Must be between 1 and 253402300799999 milliseconds."
-                    .to_owned(),
-            ));
-        }
-
+        let timestamp = clock_timestamp(self.clock.as_ref())?;
         let payload = STANDARD.encode(token_payload(timestamp, claims));
 
         // The digest covers the encoded payload text, as the server checks it.
@@ -113,6 +102,26 @@ impl fmt::Debug for Signer {
         formatter.write_str("Signer { redacted }")
     } // end method fmt
 } // end impl Debug for Signer
+
+/// Reads the clock in milliseconds since the Unix epoch. It fails when the time
+/// is outside 1 to 253402300799999 milliseconds after the Unix epoch.
+pub(crate) fn clock_timestamp(
+    clock: &(dyn Fn() -> SystemTime + Send + Sync),
+) -> Result<u128, CelerisError> {
+    let timestamp = clock()
+        .duration_since(UNIX_EPOCH)
+        .map(|elapsed| elapsed.as_millis())
+        .unwrap_or(0);
+
+    if !(1..=MAXIMUM_TIMESTAMP).contains(&timestamp) {
+        return Err(CelerisError::Configuration(
+            "Invalid timestamp from clock. Must be between 1 and 253402300799999 milliseconds."
+                .to_owned(),
+        ));
+    }
+
+    Ok(timestamp)
+} // end fn clock_timestamp
 
 /// Writes bytes as lowercase hexadecimal.
 pub(crate) fn hexadecimal(bytes: &[u8]) -> String {

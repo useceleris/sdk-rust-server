@@ -12,3 +12,12 @@ pub(crate) const MAXIMUM_REPLAY_LOOKBACK: Duration = Duration::from_millis(4_294
 
 /// The longest channel reference that the server accepts, in bytes.
 pub(crate) const MAXIMUM_CHANNEL_REFERENCE_LENGTH: usize = 128;
+
+/// The endpoint of an HTTP publish when the publisher options give no base URL.
+#[cfg(feature = "http-publish")]
+pub(crate) const DEFAULT_BASE_URL: &str = "https://realtime.useceleris.com";
+
+/// The longest `X-Celeris-Message-Id` and `X-Celeris-Reference` that the
+/// server accepts.
+#[cfg(feature = "http-publish")]
+pub(crate) const MAXIMUM_PUBLISH_HEADER_LENGTH: usize = 128;

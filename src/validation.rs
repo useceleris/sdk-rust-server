@@ -100,7 +100,7 @@ fn segment_failures(segments: &[SegmentClaim]) -> Vec<String> {
     failures
 } // end fn segment_failures
 
-fn segment_id_rule(segment_id: &str) -> Option<&'static str> {
+pub(crate) fn segment_id_rule(segment_id: &str) -> Option<&'static str> {
     if segment_id.is_empty() {
         return Some("Must not be empty");
     }
@@ -112,7 +112,7 @@ fn segment_id_rule(segment_id: &str) -> Option<&'static str> {
     None
 } // end fn segment_id_rule
 
-fn colon_free_identifier_rule(identifier: &str) -> Option<&'static str> {
+pub(crate) fn colon_free_identifier_rule(identifier: &str) -> Option<&'static str> {
     if identifier.is_empty() {
         return Some("Must not be empty");
     }
@@ -143,13 +143,16 @@ pub(crate) fn channel_reference_rule(reference: &str) -> Option<&'static str> {
 } // end fn channel_reference_rule
 
 /// Describes one failed field and the rule that it broke, never its value.
-fn failure(path: &str, rule: &str) -> String {
+pub(crate) fn failure(path: &str, rule: &str) -> String {
     format!("{path}: {rule}.")
 } // end fn failure
 
 /// Names every failure: "Invalid claims. channels: Must not repeat a channel
 /// reference."
-fn configuration_result(subject: &str, failures: Vec<String>) -> Result<(), CelerisError> {
+pub(crate) fn configuration_result(
+    subject: &str,
+    failures: Vec<String>,
+) -> Result<(), CelerisError> {
     if failures.is_empty() {
         return Ok(());
     }
