@@ -2,7 +2,7 @@
 //! realtime through the client. Use this pattern for a backend worker, not
 //! for a browser. The signing secret never leaves this process.
 //!
-//! Run it with `CELERIS_WS_URL`, `CELERIS_CLIENT_ID` and
+//! Run it with `CELERIS_WS_URL`, `CELERIS_APP_ID`, `CELERIS_CLIENT_ID` and
 //! `CELERIS_SIGNING_SECRET` set:
 //!
 //! ```sh
@@ -50,6 +50,7 @@ pub fn claims_for(request: CredentialRequest) -> Claims {
 /// Connects, publishes one job and counts the deliveries that come back.
 pub async fn run(
     websocket_url: String,
+    app_id: String,
     signer: Signer,
 ) -> Result<usize, Box<dyn Error + Send + Sync>> {
     let provider = credential_provider(signer, |request| async move { Ok(claims_for(request)) });
@@ -58,7 +59,7 @@ pub async fn run(
         base_url: Some(websocket_url),
         // A local ws:// stack. Production uses the built-in wss:// endpoint.
         allow_insecure_loopback: true,
-        ..ClientOptions::new(provider)
+        ..ClientOptions::new(app_id, provider)
     })?;
 
     let started = SystemTime::now().duration_since(UNIX_EPOCH)?.as_millis();
@@ -101,7 +102,12 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
         clock: None,
     })?;
 
-    let delivered = run(env::var("CELERIS_WS_URL")?, signer).await?;
+    let delivered = run(
+        env::var("CELERIS_WS_URL")?,
+        env::var("CELERIS_APP_ID")?,
+        signer,
+    )
+    .await?;
 
     println!("example: ok delivered={delivered}");
 

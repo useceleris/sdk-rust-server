@@ -81,7 +81,7 @@ fn channel(port: u16, provider: CredentialProvider) -> Channel {
         base_url: Some(format!("ws://127.0.0.1:{port}")),
         allow_insecure_loopback: true,
         connect_timeout: Some(Duration::from_secs(5)),
-        ..ClientOptions::new(provider)
+        ..ClientOptions::new("app_0123456789abcdef0123456789abcdef", provider)
     })
     .unwrap();
 
@@ -137,7 +137,7 @@ async fn the_signed_credentials_reach_the_handshake_encoded_once() {
     assert_eq!(
         request_line,
         format!(
-            "GET /channel/room-1?payload={}&signature={} HTTP/1.1",
+            "GET /channel/app_0123456789abcdef0123456789abcdef.room-1?payload={}&signature={} HTTP/1.1",
             form_encode(&expected.payload),
             form_encode(&expected.signature)
         )

@@ -133,7 +133,7 @@ pub fn client_for(provider: useceleris_client::CredentialProvider) -> Client {
     Client::new(ClientOptions {
         base_url: Some(websocket_url()),
         allow_insecure_loopback: true,
-        ..ClientOptions::new(provider)
+        ..ClientOptions::new(setting("CELERIS_APP_ID"), provider)
     })
     .unwrap()
 } // end fn client_for

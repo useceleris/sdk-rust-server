@@ -10,13 +10,15 @@ use useceleris_server::Signer;
 use crate::credential_endpoint::{authenticate, credential_response};
 use crate::quickstart::run;
 use crate::support::{
-    client_for, errors, is_server_error, receive_matching, signer_options, websocket_url,
+    client_for, errors, is_server_error, receive_matching, setting, signer_options, websocket_url,
 };
 
 #[tokio::test]
 async fn runs_the_quickstart() {
     let signer = Signer::new(signer_options()).unwrap();
-    let delivered = run(websocket_url(), signer).await.unwrap();
+    let delivered = run(websocket_url(), setting("CELERIS_APP_ID"), signer)
+        .await
+        .unwrap();
 
     assert!(delivered >= 1, "delivered {delivered}");
 } // end fn runs_the_quickstart
