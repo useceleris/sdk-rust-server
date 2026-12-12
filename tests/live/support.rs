@@ -8,7 +8,13 @@ use std::sync::OnceLock;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
+#[cfg(feature = "http-publish")]
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
+#[cfg(feature = "http-publish")]
+use tokio::net::TcpListener;
 use tokio::sync::mpsc;
+#[cfg(feature = "http-publish")]
+use tokio::task::JoinHandle;
 use useceleris_client::{
     CelerisError, Channel, Client, ClientOptions, CredentialRequest, ProviderError, ServerErrorType,
 };
@@ -49,7 +55,7 @@ pub fn setting(name: &str) -> String {
     }
 
     panic!(
-        "{name} is not set. Put CELERIS_WS_URL, CELERIS_APP_ID, CELERIS_CLIENT_ID and CELERIS_SIGNING_SECRET in the crate's .env file (git ignores it) or in the environment."
+        "{name} is not set. Put CELERIS_WS_URL, CELERIS_APP_ID, CELERIS_CLIENT_ID, CELERIS_SIGNING_SECRET, CELERIS_WEBHOOK_SECRET and CELERIS_WEBHOOK_PORT in the crate's .env file (git ignores it) or in the environment."
     );
 } // end fn setting
 
@@ -206,3 +212,124 @@ pub fn errors(channel: &Channel) -> mpsc::UnboundedReceiver<CelerisError> {
 pub fn is_server_error(error: &CelerisError, error_type: &ServerErrorType) -> bool {
     matches!(error, CelerisError::Server(server_error) if &server_error.error_type == error_type)
 } // end fn is_server_error
+
+/// One `POST` that the webhook server received, as it arrived.
+#[cfg(feature = "http-publish")]
+pub struct WebhookDelivery {
+    pub signature_header: String,
+    pub body: Vec<u8>,
+} // end struct WebhookDelivery
+
+/// The local HTTP server that receives webhook deliveries. Dropping it stops
+/// the server and frees the port, also when a test fails.
+#[cfg(feature = "http-publish")]
+pub struct WebhookServer {
+    pub deliveries: mpsc::UnboundedReceiver<WebhookDelivery>,
+    accepting: JoinHandle<()>,
+} // end struct WebhookServer
+
+#[cfg(feature = "http-publish")]
+impl Drop for WebhookServer {
+    fn drop(&mut self) {
+        self.accepting.abort();
+    } // end method drop
+} // end impl Drop for WebhookServer
+
+/// Starts the webhook server on all addresses, because the stack runs in
+/// Docker and gets to the host through its bridge address. It answers each
+/// request with `200` and an empty body, then closes the connection.
+#[cfg(feature = "http-publish")]
+pub async fn start_webhook_server(port: u16) -> WebhookServer {
+    let listener = TcpListener::bind(("0.0.0.0", port))
+        .await
+        .unwrap_or_else(|error| panic!("cannot listen on port {port}: {error}"));
+
+    let (sender, deliveries) = mpsc::unbounded_channel();
+
+    let accepting = tokio::spawn(async move {
+        loop {
+            let Ok((mut stream, _)) = listener.accept().await else {
+                continue;
+            };
+
+            let sender = sender.clone();
+
+            tokio::spawn(async move {
+                let Some((head, body)) = read_request(&mut stream).await else {
+                    return;
+                };
+
+                let _ = stream
+                    .write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
+                    .await;
+                let _ = stream.shutdown().await;
+
+                if head.starts_with("POST ") {
+                    let signature_header =
+                        header_value(&head, "celeris-signature").unwrap_or_default();
+
+                    let _ = sender.send(WebhookDelivery {
+                        signature_header,
+                        body,
+                    });
+                }
+            });
+        }
+    });
+
+    WebhookServer {
+        deliveries,
+        accepting,
+    }
+} // end fn start_webhook_server
+
+/// Reads the head to the blank line, then `Content-Length` bytes of body. Each
+/// part can arrive in more than one read.
+#[cfg(feature = "http-publish")]
+async fn read_request(stream: &mut tokio::net::TcpStream) -> Option<(String, Vec<u8>)> {
+    let mut received = Vec::new();
+    let mut chunk = [0_u8; 4096];
+
+    let head_end = loop {
+        if let Some(index) = received.windows(4).position(|bytes| bytes == b"\r\n\r\n") {
+            break index;
+        }
+
+        let count = stream.read(&mut chunk).await.ok()?;
+
+        if count == 0 {
+            return None;
+        }
+
+        received.extend_from_slice(&chunk[..count]);
+    };
+
+    let head = String::from_utf8_lossy(&received[..head_end]).into_owned();
+    let length: usize = header_value(&head, "content-length")
+        .unwrap_or_else(|| "0".to_owned())
+        .parse()
+        .ok()?;
+    let mut body = received.split_off(head_end + 4);
+
+    if body.len() < length {
+        let mut rest = vec![0_u8; length - body.len()];
+
+        stream.read_exact(&mut rest).await.ok()?;
+        body.extend_from_slice(&rest);
+    }
+
+    body.truncate(length);
+
+    Some((head, body))
+} // end fn read_request
+
+#[cfg(feature = "http-publish")]
+fn header_value(head: &str, name: &str) -> Option<String> {
+    head.lines().skip(1).find_map(|line| {
+        let (key, value) = line.split_once(':')?;
+
+        key.trim()
+            .eq_ignore_ascii_case(name)
+            .then(|| value.trim().to_owned())
+    })
+} // end fn header_value

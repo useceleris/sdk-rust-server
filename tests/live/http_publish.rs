@@ -15,7 +15,7 @@ const SETTLE: Duration = Duration::from_millis(1_500);
 
 const DELIVERY_TIMEOUT: Duration = Duration::from_secs(15);
 
-fn publisher(app_id: String) -> Publisher {
+pub fn publisher(app_id: String) -> Publisher {
     let signer_options = signer_options();
 
     Publisher::new(PublisherOptions {
