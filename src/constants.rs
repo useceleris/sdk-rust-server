@@ -24,3 +24,7 @@ pub(crate) const DEFAULT_BASE_URL: &str = "https://realtime.useceleris.com";
 /// server accepts.
 #[cfg(feature = "http-publish")]
 pub(crate) const MAXIMUM_PUBLISH_HEADER_LENGTH: usize = 128;
+
+/// The largest difference between the clock and the signed time of a webhook
+/// delivery, in seconds, when the verification gives no tolerance.
+pub(crate) const DEFAULT_WEBHOOK_TOLERANCE_SECONDS: u64 = 300;

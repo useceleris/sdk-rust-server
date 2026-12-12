@@ -12,7 +12,7 @@ use useceleris_client::{
 };
 use useceleris_server::{
     ChannelScope, Claims, Replay, SegmentClaim, SegmentPermissions, Signer, SignerOptions,
-    credential_provider,
+    WebhookVerification, WebhookVerificationError, credential_provider, verify_webhook,
 };
 
 #[test]
@@ -104,6 +104,46 @@ fn the_public_types_implement_their_traits() {
 
     assert_eq!(replay, copied);
 } // end fn the_public_types_implement_their_traits
+
+// WHSIG-01: webhook verification, with no cargo feature.
+#[test]
+fn the_webhook_surface_is_pinned() {
+    let clock: Option<Arc<dyn Fn() -> SystemTime + Send + Sync>> = Some(Arc::new(SystemTime::now));
+
+    let verification = WebhookVerification {
+        signature_header: "",
+        body: b"",
+        secret: "whsec_synthetic",
+        tolerance_seconds: Some(300),
+        clock,
+    };
+
+    let verify: fn(WebhookVerification<'_>) -> Result<(), WebhookVerificationError> =
+        verify_webhook;
+
+    let reason = |error: WebhookVerificationError| match error {
+        WebhookVerificationError::Configuration(error) => error.to_string(),
+        WebhookVerificationError::MalformedHeader
+        | WebhookVerificationError::SignatureMismatch
+        | WebhookVerificationError::TimestampOutsideTolerance => error.to_string(),
+        _ => String::new(),
+    };
+
+    assert_eq!(
+        verify(verification).map_err(reason),
+        Err("The webhook signature header is malformed.".to_owned())
+    );
+} // end fn the_webhook_surface_is_pinned
+
+#[test]
+fn the_webhook_types_implement_their_traits() {
+    fn assert_handle<Value: Clone + std::fmt::Debug + Send + Sync>() {}
+
+    fn assert_error<Value: std::error::Error + Clone + PartialEq + Eq + Send + Sync + 'static>() {}
+
+    assert_handle::<WebhookVerification<'static>>();
+    assert_error::<WebhookVerificationError>();
+} // end fn the_webhook_types_implement_their_traits
 
 // HTTPPUB-01: the publisher, only with the `http-publish` feature.
 #[cfg(feature = "http-publish")]

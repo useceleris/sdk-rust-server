@@ -1,0 +1,30 @@
+[
+  {
+    "name": "empty object body",
+    "secret": "whsec_0123456789abcdefghijklmnopqrstuv",
+    "timestamp": 1700000000,
+    "body": "{}",
+    "signature_header": "t=1700000000,v1=dfc95539863079e4468243125221e2b4eb75504f7057e3e7326584a28b99e429"
+  },
+  {
+    "name": "unicode body",
+    "secret": "whsec_unicodeSecret0123456789abcdefgh",
+    "timestamp": 1700000001,
+    "body": "{\"events\":[{\"data\":{\"text\":\"héllo wörld 世界 🚀\"},\"id\":\"evt_2\",\"type\":\"message\"}]}",
+    "signature_header": "t=1700000001,v1=57af0ec6e3a699ea8164ab16f117bad5dd905bce716cc2c14590cddac8c1057a"
+  },
+  {
+    "name": "long secret",
+    "secret": "whsec_abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmn",
+    "timestamp": 1700000002,
+    "body": "{\"events\":[{\"created_at\":1700000002000,\"data\":{},\"id\":\"evt_3\",\"type\":\"test\"}]}",
+    "signature_header": "t=1700000002,v1=8887f8523247b81d1bf7879b2b4a93596a7f91cb0b49dac4550db1b204d7b1e9"
+  },
+  {
+    "name": "body with newlines",
+    "secret": "whsec_newlinesSecret0123456789abcdefg",
+    "timestamp": 1700000003,
+    "body": "{\n  \"events\": [\n    {\"id\": \"evt_4\", \"type\": \"test\"}\n  ]\n}\n",
+    "signature_header": "t=1700000003,v1=a185dd24dd7290b876e414072493fb30cf2f11ad4fa163a1233c11a941d86a31"
+  }
+]

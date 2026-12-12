@@ -3,7 +3,7 @@
 [![Documentation](https://docs.rs/useceleris-server/badge.svg)](https://docs.rs/useceleris-server)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/useceleris/sdk-rust-server/blob/main/LICENSE)
 
-This crate signs Celeris credentials on a trusted server. Your server authenticates its user. It decides what the user can do, and it signs those claims. Clients connect with the result through [useceleris-client](https://crates.io/crates/useceleris-client) or a different Celeris SDK. With the `http-publish` feature, your server can also send messages over HTTP, without a WebSocket.
+This crate signs Celeris credentials on a trusted server. Your server authenticates its user. It decides what the user can do, and it signs those claims. Clients connect with the result through [useceleris-client](https://crates.io/crates/useceleris-client) or a different Celeris SDK. With the `http-publish` feature, your server can also send messages over HTTP, without a WebSocket. The crate also verifies the webhook deliveries that Celeris sends to your server.
 
 ## How it fits
 
@@ -279,6 +279,48 @@ The request is `POST {base URL}/channel/{app id}.{channel}/segments/{segment}/se
 
 No error holds the secret, the signature, the body hash or the body.
 
+## Verify a webhook
+
+Celeris signs each webhook delivery with the `whsec_` secret of the endpoint. `verify_webhook` checks the `Celeris-Signature` header against the raw body. It needs no cargo feature and makes no network call. Verify the delivery before you parse the body.
+
+```rust
+use useceleris_server::{WebhookVerification, verify_webhook};
+
+/// Gives the HTTP status for one webhook delivery.
+pub fn webhook_response(signature_header: &str, body: &[u8], secret: &str) -> u16 {
+    let verification = WebhookVerification {
+        signature_header,
+        body,
+        secret,
+        // None accepts a signed time up to 300 seconds from the clock.
+        tolerance_seconds: None,
+        clock: None,
+    };
+
+    if verify_webhook(verification).is_err() {
+        return 400;
+    }
+
+    match serde_json::from_slice::<serde_json::Value>(body) {
+        Ok(events) => {
+            // Process events["events"].
+            let _ = events;
+            200
+        }
+        Err(_) => 400,
+    }
+}
+```
+
+`verify_webhook` gives `WebhookVerificationError`:
+
+- `Configuration`: the secret is empty.
+- `MalformedHeader`: the header does not have one `t` and one or more `v1`.
+- `SignatureMismatch`: no `v1` is the signature of the body.
+- `TimestampOutsideTolerance`: the signed time is too far from the clock.
+
+No error holds the secret, the header value, a signature or the body.
+
 ## Errors
 
 Invalid options or claims give `CelerisError::Configuration`. The message names each field and rule that failed, but never the value:
@@ -321,7 +363,7 @@ Rust text is always valid UTF-8, so the signed bytes are always the text that yo
 
 ## Keeping the secret
 
-The signing secret is the trust boundary. Keep it on trusted servers. Never ship the secret, or this crate, in an application. A `Signer` and a `Publisher` keep the secret only inside their HMAC state. `Debug` shows `SignerOptions`, `Signer`, `PublisherOptions`, `Publisher` and `Credentials` as redacted. The crate does not print or log.
+The signing secret is the trust boundary. Keep it on trusted servers. Never ship the secret, or this crate, in an application. A `Signer` and a `Publisher` keep the secret only inside their HMAC state. `Debug` shows `SignerOptions`, `Signer`, `PublisherOptions`, `Publisher`, `WebhookVerification` and `Credentials` as redacted. The crate does not print or log.
 
 ## Versioning
 
@@ -343,7 +385,12 @@ useceleris-client = { path = "sdk-rust-client" }
 
 Cargo then uses the local client for every build in that folder. The file is not part of the repository. With the file, `Cargo.lock` has no `source` and no `checksum` for `useceleris-client`.
 
-`make check` runs rustfmt, clippy, the unit and integration tests, and the documentation build, without and with the `http-publish` feature. The tests include the signing vectors, the layout and surface checks, and every Rust snippet in this README. `make live` runs the acceptance suites against a real Celeris stack, with the `http-publish` feature. They read `CELERIS_WS_URL`, `CELERIS_APP_ID`, `CELERIS_CLIENT_ID` and `CELERIS_SIGNING_SECRET` from the environment or from a `.env` file that git ignores.
+`make check` runs rustfmt, clippy, the unit and integration tests, and the documentation build, without and with the `http-publish` feature. The tests include the signing vectors, the layout and surface checks, and every Rust snippet in this README. `make live` runs the acceptance suites against a real Celeris stack, with the `http-publish` feature. They read `CELERIS_WS_URL`, `CELERIS_APP_ID`, `CELERIS_CLIENT_ID` and `CELERIS_SIGNING_SECRET` from the environment or from a `.env` file that git ignores. The webhook suite also reads these two variables:
+
+- `CELERIS_WEBHOOK_SECRET`: the `whsec_` secret of a webhook endpoint of the app.
+- `CELERIS_WEBHOOK_PORT`: the local port that the suite listens on, on all addresses.
+
+The app needs a webhook endpoint with the URL `http://host.docker.internal:{CELERIS_WEBHOOK_PORT}/celeris-webhooks` and the `message` event. `celeris-sdk-specs/docs/dev-stack.md` shows how to make one on the local dev stack.
 
 Read [CONVENTIONS.md](https://github.com/useceleris/sdk-rust-server/blob/main/CONVENTIONS.md) before you contribute. Read [SECURITY.md](https://github.com/useceleris/sdk-rust-server/blob/main/SECURITY.md) before you report a vulnerability.
 
