@@ -15,8 +15,9 @@ concurrency:
 jobs:
   # The whole check on the supported floor and on the latest stable toolchain.
   # No service stack: the live suites run against a private stack. Cargo.toml
-  # finds the client crate at ../sdk-rust-client, so both repositories are
-  # checked out side by side.
+  # names the released client crate. Until the client release that has the app
+  # id, a .cargo/config.toml in the folder that holds both checkouts patches it
+  # to the client checkout, as on a local machine.
   check:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -28,10 +29,29 @@ jobs:
       - uses: actions/checkout@v5
         with:
           path: sdk-rust-server
+      # The client checkout uses the branch of the same name when the client
+      # repository has it, else the client's default branch.
+      - name: Pick the client branch
+        id: client-ref
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          status=0
+          git ls-remote --exit-code --heads https://github.com/useceleris/sdk-rust-client "refs/heads/$BRANCH" > /dev/null || status=$?
+          if [ "$status" -eq 0 ]; then
+            echo "ref=$BRANCH" >> "$GITHUB_OUTPUT"
+          elif [ "$status" -ne 2 ]; then
+            exit "$status"
+          fi
       - uses: actions/checkout@v5
         with:
           repository: useceleris/sdk-rust-client
+          ref: ${{ steps.client-ref.outputs.ref }}
           path: sdk-rust-client
+      - name: Patch the client crate to the checkout
+        run: |
+          mkdir -p .cargo
+          printf '[patch.crates-io]\nuseceleris-client = { path = "sdk-rust-client" }\n' > .cargo/config.toml
       - uses: dtolnay/rust-toolchain@master
         with:
           toolchain: ${{ matrix.rust }}
