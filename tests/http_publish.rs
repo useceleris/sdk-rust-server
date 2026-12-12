@@ -399,6 +399,13 @@ fn refuses_invalid_options_at_construction() {
         ),
         (
             PublisherOptions {
+                client_id: "c".repeat(129),
+                ..options("http://127.0.0.1:9")
+            },
+            "Invalid publisher options. client_id: Must be at most 128 UTF-8 bytes.",
+        ),
+        (
+            PublisherOptions {
                 signing_secret: String::new(),
                 ..options("http://127.0.0.1:9")
             },
@@ -514,6 +521,13 @@ async fn refuses_invalid_requests_before_any_request() {
                 ..message()
             },
             "segment: Must not contain CR or LF.",
+        ),
+        (
+            HttpPublishRequest {
+                segment: "chat\troom".to_owned(),
+                ..message()
+            },
+            "segment: Must not contain control characters.",
         ),
         (
             HttpPublishRequest {

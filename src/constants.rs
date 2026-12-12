@@ -13,6 +13,9 @@ pub(crate) const MAXIMUM_REPLAY_LOOKBACK: Duration = Duration::from_millis(4_294
 /// The longest channel reference that the server accepts, in bytes.
 pub(crate) const MAXIMUM_CHANNEL_REFERENCE_LENGTH: usize = 128;
 
+/// Matches `MAX_CLIENT_ID_LENGTH` in `celeris-realtime`.
+pub(crate) const MAXIMUM_CLIENT_ID_BYTES: usize = 128;
+
 /// The endpoint of an HTTP publish when the publisher options give no base URL.
 #[cfg(feature = "http-publish")]
 pub(crate) const DEFAULT_BASE_URL: &str = "https://realtime.useceleris.com";

@@ -12,8 +12,7 @@ use useceleris_client::CelerisError;
 use crate::constants::{DEFAULT_BASE_URL, MAXIMUM_PUBLISH_HEADER_LENGTH};
 use crate::signer::{clock_timestamp, hexadecimal};
 use crate::validation::{
-    channel_reference_rule, colon_free_identifier_rule, configuration_result, failure,
-    segment_id_rule,
+    channel_reference_rule, client_id_rule, configuration_result, failure, publish_segment_rule,
 };
 
 /// Configures a [`Publisher`].
@@ -197,7 +196,7 @@ impl Publisher {
         let base_url = options.base_url.as_deref().unwrap_or(DEFAULT_BASE_URL);
         let mut failures = Vec::new();
 
-        if let Some(rule) = colon_free_identifier_rule(&options.client_id) {
+        if let Some(rule) = client_id_rule(&options.client_id) {
             failures.push(failure("client_id", rule));
         }
 
@@ -318,7 +317,7 @@ impl Publisher {
             failures.push(failure("channel", rule));
         }
 
-        if let Some(rule) = segment_id_rule(&request.segment) {
+        if let Some(rule) = publish_segment_rule(&request.segment) {
             failures.push(failure("segment", rule));
         }
 
