@@ -1185,6 +1185,8 @@ dependencies = [
 [[package]]
 name = "useceleris-client"
 version = "2.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dcc7abf3362ef37f423d53502f7fa5c01742927a69880f6323f7936485d1d8c9"
 dependencies = [
  "futures-util",
  "getrandom 0.4.3",

@@ -376,14 +376,14 @@ Releases follow semantic versioning. Before version 1.0.0, a minor release can c
 
 ## Development
 
-Until the release of the client crate that has the app id, this crate builds against the local client checkout. Clone `sdk-rust-client` next to `sdk-rust-server`, and put this file in their common folder, as `.cargo/config.toml`:
+The crate builds against the client version on crates.io that `Cargo.lock` pins. To work against a client change that is not released, clone `sdk-rust-client` next to `sdk-rust-server`, and put this file in their common folder, as `.cargo/config.toml`:
 
 ```toml
 [patch.crates-io]
 useceleris-client = { path = "sdk-rust-client" }
 ```
 
-Cargo then uses the local client for every build in that folder. The file is not part of the repository. With the file, `Cargo.lock` has no `source` and no `checksum` for `useceleris-client`.
+Cargo then uses the local client for every build in that folder. The file is not part of the repository. With the file, `Cargo.lock` has no `source` and no `checksum` for `useceleris-client`. Do not commit that `Cargo.lock`.
 
 `make check` runs rustfmt, clippy, the unit and integration tests, and the documentation build, without and with the `http-publish` feature. The tests include the signing vectors, the layout and surface checks, and every Rust snippet in this README. `make live` runs the acceptance suites against a real Celeris stack, with the `http-publish` feature. They read `CELERIS_WS_URL`, `CELERIS_APP_ID`, `CELERIS_CLIENT_ID` and `CELERIS_SIGNING_SECRET` from the environment or from a `.env` file that git ignores. The webhook suite also reads these two variables:
 
