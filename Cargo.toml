@@ -1,6 +1,6 @@
 [package]
 name = "useceleris-server"
-version = "2.0.0"
+version = "2.0.1"
 edition = "2024"
 rust-version = "1.88"
 description = "Server SDK for Celeris realtime channels: signs connection credentials and publishes over HTTP on a trusted server."
