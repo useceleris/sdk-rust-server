@@ -15,19 +15,17 @@ A trusted backend that connects to realtime itself does not need the endpoint. I
 
 ## Install
 
-```toml
-[dependencies]
-useceleris-client = "2"
-useceleris-server = "2"
+```sh
+cargo add useceleris-client
+cargo add useceleris-server
 ```
 
 The crate needs Rust 1.88 or newer. It uses the client crate for `Credentials`, `CredentialProvider` and `CelerisError`. The client crate never uses this crate. Signing uses the RustCrypto `hmac` and `sha2` crates and the `base64` crate.
 
 To publish over HTTP, turn on the `http-publish` feature. It is off by default. It adds `reqwest`, with rustls, the `ring` provider and the system's root certificates, as the client crate uses. Thus your application has one TLS stack. It also adds `serde_json`, which reads the server's answer.
 
-```toml
-[dependencies]
-useceleris-server = { version = "2", features = ["http-publish"] }
+```sh
+cargo add useceleris-server --features http-publish
 ```
 
 ## Sign credentials
