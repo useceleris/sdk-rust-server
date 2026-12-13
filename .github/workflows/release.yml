@@ -13,12 +13,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # The workflow file lives on main so that GitHub can dispatch it. A release
-  # runs only from the reviewed release branch. No .cargo/config.toml patch:
-  # the crate builds against the client version on crates.io, so the client
-  # must be published first.
+  # A maintainer starts this workflow manually, from main only. No
+  # .cargo/config.toml patch: the crate builds against the client version on
+  # crates.io, so the client must be published first.
   release-version:
-    if: github.ref == 'refs/heads/release'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
@@ -68,7 +67,7 @@ jobs:
   # supported Rust and on stable, then a dry run of the package that crates.io
   # receives.
   check:
-    if: github.ref == 'refs/heads/release'
+    if: github.ref == 'refs/heads/main'
     needs: release-version
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -87,7 +86,7 @@ jobs:
       - run: cargo publish --dry-run --locked --features http-publish
 
   publish:
-    if: github.ref == 'refs/heads/release'
+    if: github.ref == 'refs/heads/main'
     needs: [release-version, check]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
