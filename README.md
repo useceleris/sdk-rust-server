@@ -17,8 +17,8 @@ A trusted backend that connects to realtime itself does not need the endpoint. I
 
 ```toml
 [dependencies]
-useceleris-client = "0.1"
-useceleris-server = "0.1"
+useceleris-client = "2"
+useceleris-server = "2"
 ```
 
 The crate needs Rust 1.88 or newer. It uses the client crate for `Credentials`, `CredentialProvider` and `CelerisError`. The client crate never uses this crate. Signing uses the RustCrypto `hmac` and `sha2` crates and the `base64` crate.
