@@ -10,12 +10,12 @@ Use full domain words: `channel_reference_failures`, `token_payload`, `signing_s
 
 Solve the problem with the simplest structure that stays readable. Do not add registries, factories, builders, traits for one type or wrapper layers. Prefer a function to a type, and a method on an existing type to a new type.
 
-The only seam is `SignerOptions::clock`, so that tests fix the timestamp.
+The only public seams are `SignerOptions::clock` and `PublisherOptions::clock`, so that tests fix the timestamp. The crate-private `Publisher::signed_request` builds the HTTP request with no network work, so that unit tests can read it.
 
 ## Signing
 
 - `token_payload` writes the token payload by hand. It writes the keys in the reference order and escapes text exactly as `JSON.stringify` does. Never use a JSON library for the payload: their escapes can differ.
-- The digest is HMAC-SHA512 of the base64 payload text, keyed with the signing secret. The signature is base64 of the client id, a colon and the lowercase hexadecimal digest.
+- The digest is HMAC-SHA256 of the base64 payload text, keyed with the signing secret. The signature is base64 of the client id, a colon and the lowercase hexadecimal digest.
 - Rust text is always valid UTF-8, so the signed bytes are always the text that the caller gave (D-003). Where the reference refuses unpaired surrogates, only the rules for empty text remain.
 - `Claims` has no default, and its channels and permissions are not optional. Unrestricted access is never granted by omission (AUTH-02).
 - Sign again for each attempt, with a new timestamp (D-001). Never cache or backdate credentials.
@@ -26,13 +26,13 @@ The only seam is `SignerOptions::clock`, so that tests fix the timestamp.
 - Only `src/lib.rs` re-exports. Every other module imports from the module that defines the item.
 - Delete code in the same change that makes it unnecessary.
 - Every public item traces to a requirement or a recorded decision in the specifications repository. The public surface is pinned in one test, `tests/surface.rs`.
-- Errors are `CelerisError::Configuration`. The message names every field that failed, with its snake_case path, and the rule that it broke. Never put a value, the secret or a cause into a message.
-- The runtime dependencies are `useceleris-client`, `hmac`, `sha2` and `base64`. A test pins this list.
+- Errors are `CelerisError::Configuration`. The message names every field that failed, with its snake_case path, and the rule that it broke. Never put a value, the secret or a cause into a message. The publisher gives `HttpPublishError`, which holds this configuration error, a refusal of the server, an invalid answer or the error of the HTTP client, unchanged.
+- The runtime dependencies are `useceleris-client`, `hmac`, `sha2` and `base64`, and `reqwest` and `serde_json` behind the `http-publish` feature, which is off by default. `serde_json` reads the server's answer to an HTTP publish, never the token payload. `reqwest` uses rustls with the `ring` provider and the system's roots, as the client crate does, so an application has one TLS stack. A test pins this list. `useceleris-client` comes from crates.io. The README development section shows how to build against a local client checkout.
 
 ## Tests
 
 - Unit tests of crate-private behaviour are in `src/tests/test_<topic>.rs`. No source file contains tests.
-- Integration tests are in `tests/`, one file per topic. The live suites are in `tests/live/` (one binary, one module per topic) and run only with `make live`.
+- Integration tests are in `tests/`, one file per topic. A test of the `http-publish` feature needs the feature (`required-features` or `#[cfg(feature = "http-publish")]`). The live suites are in `tests/live/` (one binary, one module per topic) and run only with `make live`.
 - Independent implementations produce the golden vectors. The code under test never produces them.
 - An assertion must fail when nothing happens.
 

@@ -14,9 +14,8 @@ concurrency:
 
 jobs:
   # The whole check on the supported floor and on the latest stable toolchain.
-  # No service stack: the live suites run against a private stack. Cargo.toml
-  # finds the client crate at ../sdk-rust-client, so both repositories are
-  # checked out side by side.
+  # No service stack: the live suites run against a private stack. The crate
+  # builds against the client version on crates.io that Cargo.lock pins.
   check:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -26,16 +25,9 @@ jobs:
         rust: ["1.88", stable]
     steps:
       - uses: actions/checkout@v5
-        with:
-          path: sdk-rust-server
-      - uses: actions/checkout@v5
-        with:
-          repository: useceleris/sdk-rust-client
-          path: sdk-rust-client
       - uses: dtolnay/rust-toolchain@master
         with:
           toolchain: ${{ matrix.rust }}
           components: rustfmt, clippy
       - run: rustc --version
       - run: make check
-        working-directory: sdk-rust-server

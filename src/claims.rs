@@ -50,7 +50,7 @@ pub enum ChannelScope {
     All,
 
     /// Only the listed channel references. List at least one, and each one
-    /// only once. A reference has 1 to 255 ASCII letters, digits, hyphens (-)
+    /// only once. A reference has 1 to 128 ASCII letters, digits, hyphens (-)
     /// or underscores (_).
     Restricted(Vec<String>),
 } // end enum ChannelScope

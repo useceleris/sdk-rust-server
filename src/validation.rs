@@ -7,7 +7,9 @@ use std::collections::HashSet;
 use useceleris_client::CelerisError;
 
 use crate::claims::{ChannelScope, Claims, Replay, SegmentClaim, SegmentPermissions};
-use crate::constants::{MAXIMUM_CHANNEL_REFERENCE_LENGTH, MAXIMUM_REPLAY_LOOKBACK};
+use crate::constants::{
+    MAXIMUM_CHANNEL_REFERENCE_LENGTH, MAXIMUM_CLIENT_ID_BYTES, MAXIMUM_REPLAY_LOOKBACK,
+};
 
 pub(crate) fn validate_signer_options(
     client_id: &str,
@@ -15,7 +17,7 @@ pub(crate) fn validate_signer_options(
 ) -> Result<(), CelerisError> {
     let mut failures = Vec::new();
 
-    if let Some(rule) = colon_free_identifier_rule(client_id) {
+    if let Some(rule) = client_id_rule(client_id) {
         failures.push(failure("client_id", rule));
     }
 
@@ -100,7 +102,7 @@ fn segment_failures(segments: &[SegmentClaim]) -> Vec<String> {
     failures
 } // end fn segment_failures
 
-fn segment_id_rule(segment_id: &str) -> Option<&'static str> {
+pub(crate) fn segment_id_rule(segment_id: &str) -> Option<&'static str> {
     if segment_id.is_empty() {
         return Some("Must not be empty");
     }
@@ -112,7 +114,20 @@ fn segment_id_rule(segment_id: &str) -> Option<&'static str> {
     None
 } // end fn segment_id_rule
 
-fn colon_free_identifier_rule(identifier: &str) -> Option<&'static str> {
+#[cfg(feature = "http-publish")]
+pub(crate) fn publish_segment_rule(segment_id: &str) -> Option<&'static str> {
+    if let Some(rule) = segment_id_rule(segment_id) {
+        return Some(rule);
+    }
+
+    if segment_id.chars().any(char::is_control) {
+        return Some("Must not contain control characters");
+    }
+
+    None
+} // end fn publish_segment_rule
+
+pub(crate) fn colon_free_identifier_rule(identifier: &str) -> Option<&'static str> {
     if identifier.is_empty() {
         return Some("Must not be empty");
     }
@@ -124,13 +139,25 @@ fn colon_free_identifier_rule(identifier: &str) -> Option<&'static str> {
     None
 } // end fn colon_free_identifier_rule
 
+pub(crate) fn client_id_rule(client_id: &str) -> Option<&'static str> {
+    if let Some(rule) = colon_free_identifier_rule(client_id) {
+        return Some(rule);
+    }
+
+    if client_id.len() > MAXIMUM_CLIENT_ID_BYTES {
+        return Some("Must be at most 128 UTF-8 bytes");
+    }
+
+    None
+} // end fn client_id_rule
+
 pub(crate) fn channel_reference_rule(reference: &str) -> Option<&'static str> {
     if reference.is_empty() {
         return Some("Must not be empty");
     }
 
     if reference.len() > MAXIMUM_CHANNEL_REFERENCE_LENGTH {
-        return Some("Must be at most 255 characters");
+        return Some("Must be at most 128 characters");
     }
 
     let permitted = |byte: u8| byte.is_ascii_alphanumeric() || byte == b'-' || byte == b'_';
@@ -143,13 +170,16 @@ pub(crate) fn channel_reference_rule(reference: &str) -> Option<&'static str> {
 } // end fn channel_reference_rule
 
 /// Describes one failed field and the rule that it broke, never its value.
-fn failure(path: &str, rule: &str) -> String {
+pub(crate) fn failure(path: &str, rule: &str) -> String {
     format!("{path}: {rule}.")
 } // end fn failure
 
 /// Names every failure: "Invalid claims. channels: Must not repeat a channel
 /// reference."
-fn configuration_result(subject: &str, failures: Vec<String>) -> Result<(), CelerisError> {
+pub(crate) fn configuration_result(
+    subject: &str,
+    failures: Vec<String>,
+) -> Result<(), CelerisError> {
     if failures.is_empty() {
         return Ok(());
     }

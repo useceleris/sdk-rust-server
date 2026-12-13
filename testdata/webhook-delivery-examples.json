@@ -1,0 +1,281 @@
+[
+  {
+    "name": "real-backend-test-route-test",
+    "description": "A real body from the backend test route with no body (a test event) verifies when now equals t.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796572800,v1=86101901ffcf10b0279bff4509bff9427e73843e9b73a160f0076b920b9dca2e",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NDM5NzEsImRhdGEiOnt9LCJpZCI6ImV2dF8xYmMxMzVhNzc1NTk0ZDIxYmM1ZWNmYTY3ZDM5NjQ4OCIsInR5cGUiOiJ0ZXN0In1dfQ==",
+    "now": 1796572800,
+    "expect": "valid"
+  },
+  {
+    "name": "real-backend-test-route-message",
+    "description": "A real body from the backend test route with the type message (a sample event) verifies when now equals t.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796572860,v1=7a855c614672a0670cfb3b0376df69ff754214223349c073892e8c6ca7985d00",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NDU3NTQsImRhdGEiOnsiY2hhbm5lbCI6InNhbXBsZS1jaGFubmVsIiwiZXZlbnRfaWQiOiIwMUpEWlg0VDhNMk42UDlSM1Q1VjhXMFkxQSIsInBheWxvYWRfYmFzZTY0IjoiZXlKb1pXeHNieUk2SW5kdmNteGtJbjA9Iiwic2VnbWVudCI6InNhbXBsZS1zZWdtZW50IiwidGltZXN0YW1wIjoxNzY3MjI1NjAwMDAwLCJ0b2tlbl9yZWZlcmVuY2UiOiJzYW1wbGUtdG9rZW4tcmVmZXJlbmNlIn0sImlkIjoiZXZ0X2U1N2ZiM2E2ZTUxMDRjZGFiODg0NDVmYjk5OGEwZDNhIiwidHlwZSI6Im1lc3NhZ2UifV19",
+    "now": 1796572860,
+    "expect": "valid"
+  },
+  {
+    "name": "real-backend-test-route-channel-active",
+    "description": "A real body from the backend test route with the type channel.active (a sample event) verifies when now equals t.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796572920,v1=db573fd6f1e5c0c15e2e607d822c6d34db7ff0e27eaabc86b6de1117f6bbf1c1",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NDc0NzAsImRhdGEiOnsiY2hhbm5lbCI6InNhbXBsZS1jaGFubmVsIiwibm9kZV9pZCI6InNhbXBsZS1ub2RlIiwicmVnaW9uIjoidXMifSwiaWQiOiJldnRfZDJkZTZhOWVjMDE4NDlmMDg1MTc0ZDc5N2E1NjY1NzQiLCJ0eXBlIjoiY2hhbm5lbC5hY3RpdmUifV19",
+    "now": 1796572920,
+    "expect": "valid"
+  },
+  {
+    "name": "real-backend-test-route-channel-inactive",
+    "description": "A real body from the backend test route with the type channel.inactive (a sample event) verifies when now equals t.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796572980,v1=f2f2f2d68076c536ceff015b6c5f5a13067a102721b83cf7ff7df07593c0d0bc",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NDkxODMsImRhdGEiOnsiY2hhbm5lbCI6InNhbXBsZS1jaGFubmVsIiwibm9kZV9pZCI6InNhbXBsZS1ub2RlIiwicmVnaW9uIjoidXMifSwiaWQiOiJldnRfMDAyMWZlYTNhZGI4NDJjYTgzZTYxYjhiNmM2NzZiNmMiLCJ0eXBlIjoiY2hhbm5lbC5pbmFjdGl2ZSJ9XX0=",
+    "now": 1796572980,
+    "expect": "valid"
+  },
+  {
+    "name": "real-backend-test-route-presence-join",
+    "description": "A real body from the backend test route with the type presence.join (a sample event) verifies when now equals t.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796573040,v1=c83ca2047709718142e560e8acdbb9a573630fa709c8776d79bf759896a605b2",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NTA5MDMsImRhdGEiOnsiY2hhbm5lbCI6InNhbXBsZS1jaGFubmVsIiwiY29ubmVjdGlvbl9pZCI6IjAxSkRaWDRUOE0yTjZQOVIzVDVWOFcwWTFCIiwic2VnbWVudCI6InNhbXBsZS1zZWdtZW50IiwidG9rZW5fcmVmZXJlbmNlIjoic2FtcGxlLXRva2VuLXJlZmVyZW5jZSJ9LCJpZCI6ImV2dF9jYzUzYmU2ODFmYjQ0ZWRiODM3YmVhMmQxNTUxMTkyZiIsInR5cGUiOiJwcmVzZW5jZS5qb2luIn1dfQ==",
+    "now": 1796573040,
+    "expect": "valid"
+  },
+  {
+    "name": "real-backend-test-route-presence-leave",
+    "description": "A real body from the backend test route with the type presence.leave (a sample event) verifies when now equals t.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796573100,v1=5f5ddf7f6c4dd007649eebfaf85d7f3a28add73d63a1941b7a5a9ec74e3b95df",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NTI2MTcsImRhdGEiOnsiY2hhbm5lbCI6InNhbXBsZS1jaGFubmVsIiwiY29ubmVjdGlvbl9pZCI6IjAxSkRaWDRUOE0yTjZQOVIzVDVWOFcwWTFCIiwic2VnbWVudCI6InNhbXBsZS1zZWdtZW50IiwidG9rZW5fcmVmZXJlbmNlIjoic2FtcGxlLXRva2VuLXJlZmVyZW5jZSJ9LCJpZCI6ImV2dF9lNzEyZDJlN2NmNWY0N2Y1OWYyNjg2OWEyMWYyZTM2ZCIsInR5cGUiOiJwcmVzZW5jZS5sZWF2ZSJ9XX0=",
+    "now": 1796573100,
+    "expect": "valid"
+  },
+  {
+    "name": "real-backend-test-route-connection-rejected",
+    "description": "A real body from the backend test route with the type connection.rejected (a sample event) verifies when now equals t.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796573160,v1=a3ffb9d330eccb7c285b03a65f361ea12ec0e296347940ad3b0991a96228bb01",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NTQ0NTcsImRhdGEiOnsiY2hhbm5lbCI6InNhbXBsZS1jaGFubmVsIiwicmVhc29uIjoiY29ubmVjdGlvbl9saW1pdCIsInRva2VuX3JlZmVyZW5jZSI6InNhbXBsZS10b2tlbi1yZWZlcmVuY2UifSwiaWQiOiJldnRfNzAxMjgwOWFjMGRkNDk3ODkxMzdhMjliNGU2YmI4ZDYiLCJ0eXBlIjoiY29ubmVjdGlvbi5yZWplY3RlZCJ9XX0=",
+    "now": 1796573160,
+    "expect": "valid"
+  },
+  {
+    "name": "real-realtime-channel-start",
+    "description": "A real body from the realtime exporter for the first HTTP publish to a new channel (channel.active and message in one batch) verifies when now equals t.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796573220,v1=14420796f2a9eb388bea7556ee9fa54006ccd9ec5fd7588c1fb6e797be8c99a0",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NTY5MzcsImRhdGEiOnsiY2hhbm5lbCI6InJlYy10ZXh0LW14Ynp3NnF0Iiwibm9kZV9pZCI6InVzXzAxTTk1V0JSWkNIWjVYR0oxNDRCS0UxV1dEIiwicmVnaW9uIjoidXMifSwiaWQiOiJldnRfMDFNOTVaRkZGOUJQRjRLNUtXQjI5MTRYTTQiLCJ0eXBlIjoiY2hhbm5lbC5hY3RpdmUifSx7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NTY5NDQsImRhdGEiOnsiY2hhbm5lbCI6InJlYy10ZXh0LW14Ynp3NnF0IiwiZXZlbnRfaWQiOiJtc2dfdXNfMDFNOTVXQlJaQ0haNVhHSjE0NEJLRTFXV0RfMDFNOTVaRkZGQ1YwNUY0UlQ1M0hWVjUzQ0giLCJwYXlsb2FkX2Jhc2U2NCI6ImQyRnliUzExY0E9PSIsInNlZ21lbnQiOiJkZWZhdWx0IiwidGltZXN0YW1wIjoxNzk2NTcwODU2OTQwLCJ0b2tlbl9yZWZlcmVuY2UiOiJ0a3ItOFJuT3VGSnpyVk00YWVTQmNwNlhhRTQ4SU5VaHNuOE9lIn0sImlkIjoiZXZ0XzAxTTk1WkZGRkdHS1k1WlgwSzhHWVlLR1kzIiwidHlwZSI6Im1lc3NhZ2UifV19",
+    "now": 1796573220,
+    "expect": "valid"
+  },
+  {
+    "name": "real-realtime-http-publish-text",
+    "description": "A real body from the realtime exporter for one HTTP publish with a UTF-8 JSON text payload verifies when now equals t.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796573280,v1=ac87c6b5d1ad699940df5867424caca578c177f022b4b1d2324a7f33196d249c",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NTkwNjAsImRhdGEiOnsiY2hhbm5lbCI6InJlYy10ZXh0LW14Ynp3NnF0IiwiZXZlbnRfaWQiOiJyZWMtdGV4dC1teGJ6dzZxdCIsInBheWxvYWRfYmFzZTY0IjoiZXlKdmNtUmxjaUk2TkRJc0luTjBZWFIxY3lJNkluTm9hWEJ3WldRaUxDSnViM1JsSWpvaVkyRm13NmtnNHBpVkluMD0iLCJzZWdtZW50IjoiY2hhdCIsInRpbWVzdGFtcCI6MTc5NjU3MDg1OTA1OCwidG9rZW5fcmVmZXJlbmNlIjoidGtyLTg5MTN4VGo2eHlpa01zTDBiMUZJbFBaNk83czhpeUltUCJ9LCJpZCI6ImV2dF8wMU05NVpGSEhNWjRHWVJLWjFYOU1RWlg4QSIsInR5cGUiOiJtZXNzYWdlIn1dfQ==",
+    "now": 1796573280,
+    "expect": "valid"
+  },
+  {
+    "name": "real-realtime-http-publish-binary",
+    "description": "A real body from the realtime exporter for one HTTP publish with the payload bytes 00 9f ff 7b 0a, which are not UTF-8 verifies when now equals t.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796573340,v1=acab08ec34045b748b64b1fa7a613d3693ce5fd0b806ba4d8b9bf9b7c187f8cc",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NjE1OTEsImRhdGEiOnsiY2hhbm5lbCI6InJlYy1iaW5hcnktbXhienc2cXQiLCJldmVudF9pZCI6Im1zZ191c18wMU05NVdCUlpDSFo1WEdKMTQ0QktFMVdXRF8wMU05NVpGTTBQMThWWjBCR0M1UEUwNFoxVyIsInBheWxvYWRfYmFzZTY0IjoiQUovL2V3bz0iLCJzZWdtZW50IjoiZGVmYXVsdCIsInRpbWVzdGFtcCI6MTc5NjU3MDg2MTU5MCwidG9rZW5fcmVmZXJlbmNlIjoidGtyLThZdDZ6cXNONkg5WE9heVZCbzl1Q0FtOTduNDBYMzdYUCJ9LCJpZCI6ImV2dF8wMU05NVpGTTBRMzdLMTREVzVLOTZDS1haMCIsInR5cGUiOiJtZXNzYWdlIn1dfQ==",
+    "now": 1796573340,
+    "expect": "valid"
+  },
+  {
+    "name": "real-realtime-http-publish-unicode-segment",
+    "description": "A real body from the realtime exporter for one HTTP publish to the segment ségment-ünïcode-日本 verifies when now equals t.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796573400,v1=795d0e50ebfc20fda6bd5608d976f59d2614ea573767f6fcfe4358d6bd82ecef",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NjQxNzIsImRhdGEiOnsiY2hhbm5lbCI6InJlYy11bmljb2RlLW14Ynp3NnF0IiwiZXZlbnRfaWQiOiJtc2dfdXNfMDFNOTVXQlJaQ0haNVhHSjE0NEJLRTFXV0RfMDFNOTVaRlBINDNENVlSMkpCSkRXWllXRkciLCJwYXlsb2FkX2Jhc2U2NCI6ImFHVnNiRzg9Iiwic2VnbWVudCI6InPDqWdtZW50LcO8bsOvY29kZS3ml6XmnKwiLCJ0aW1lc3RhbXAiOjE3OTY1NzA4NjQxNjUsInRva2VuX3JlZmVyZW5jZSI6InRrci04eVFQaVZJQnNVSGJlb2JJS0JhazIyamwycXNRUXJzT3gifSwiaWQiOiJldnRfMDFNOTVaRlBIQzE4RUI5NjYwMTRLWTY4UzciLCJ0eXBlIjoibWVzc2FnZSJ9XX0=",
+    "now": 1796573400,
+    "expect": "valid"
+  },
+  {
+    "name": "real-realtime-http-publish-batch",
+    "description": "A real body from the realtime exporter for five HTTP publishes to one channel in a burst (five message events in one batch) verifies when now equals t.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796573460,v1=09a4e39914ec9d516c1e3eee69592632ae142df524d43805a90cc5003b951016",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NjY3NzUsImRhdGEiOnsiY2hhbm5lbCI6InJlYy1iYXRjaC1teGJ6dzZxdCIsImV2ZW50X2lkIjoibXNnX3VzXzAxTTk1V0JSWkNIWjVYR0oxNDRCS0UxV1dEXzAxTTk1WkZTMkswQ1JIWVJKQjFGUUhCTU0zIiwicGF5bG9hZF9iYXNlNjQiOiJZbUYwWTJnZ01RPT0iLCJzZWdtZW50IjoiZGVmYXVsdCIsInRpbWVzdGFtcCI6MTc5NjU3MDg2Njc3MiwidG9rZW5fcmVmZXJlbmNlIjoidGtyLTg5SmRXZFF2UW1Mck5MTUREWW1WSWtqN2JCWlJrNXlTYyJ9LCJpZCI6ImV2dF8wMU05NVpGUzJRMEdNMkU3NUhWUU1BUzNWNiIsInR5cGUiOiJtZXNzYWdlIn0seyJjcmVhdGVkX2F0IjoxNzk2NTcwODY2Nzc2LCJkYXRhIjp7ImNoYW5uZWwiOiJyZWMtYmF0Y2gtbXhienc2cXQiLCJldmVudF9pZCI6Im1zZ191c18wMU05NVdCUlpDSFo1WEdKMTQ0QktFMVdXRF8wMU05NVpGUzJONkcyQ1o0NlNISk5aV0c3VyIsInBheWxvYWRfYmFzZTY0IjoiWW1GMFkyZ2dNdz09Iiwic2VnbWVudCI6ImRlZmF1bHQiLCJ0aW1lc3RhbXAiOjE3OTY1NzA4NjY3NzMsInRva2VuX3JlZmVyZW5jZSI6InRrci04a0ZaNnlaWnB3MjZQdjk1RzlQd0JCMGNkeVpNV1NYemEifSwiaWQiOiJldnRfMDFNOTVaRlMyUlNFNlBXVldKRkMxMVFINVEiLCJ0eXBlIjoibWVzc2FnZSJ9LHsiY3JlYXRlZF9hdCI6MTc5NjU3MDg2Njc3NiwiZGF0YSI6eyJjaGFubmVsIjoicmVjLWJhdGNoLW14Ynp3NnF0IiwiZXZlbnRfaWQiOiJtc2dfdXNfMDFNOTVXQlJaQ0haNVhHSjE0NEJLRTFXV0RfMDFNOTVaRlMyUkRQMUdOQjJTWTlZSEJYR1YiLCJwYXlsb2FkX2Jhc2U2NCI6IlltRjBZMmdnTlE9PSIsInNlZ21lbnQiOiJkZWZhdWx0IiwidGltZXN0YW1wIjoxNzk2NTcwODY2Nzc2LCJ0b2tlbl9yZWZlcmVuY2UiOiJ0a3ItOGJSYTIxc01UcUN6VDQ0TXZETEpSdms5aTh4OU9IZWVJIn0sImlkIjoiZXZ0XzAxTTk1WkZTMlIwSEZSNTZDTVBFNVNFQ0s4IiwidHlwZSI6Im1lc3NhZ2UifSx7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NjY3NzYsImRhdGEiOnsiY2hhbm5lbCI6InJlYy1iYXRjaC1teGJ6dzZxdCIsImV2ZW50X2lkIjoibXNnX3VzXzAxTTk1V0JSWkNIWjVYR0oxNDRCS0UxV1dEXzAxTTk1WkZTMlJURVY5OEYzTUIxS1hKMkZGIiwicGF5bG9hZF9iYXNlNjQiOiJZbUYwWTJnZ05BPT0iLCJzZWdtZW50IjoiZGVmYXVsdCIsInRpbWVzdGFtcCI6MTc5NjU3MDg2Njc3NiwidG9rZW5fcmVmZXJlbmNlIjoidGtyLTh6TzdYbXR6SDN6WlpmdFZSdUw2MUNSWHBGanc0YWtlSyJ9LCJpZCI6ImV2dF8wMU05NVpGUzJSTTFYNjNGMDBRR1g1Wk1QNiIsInR5cGUiOiJtZXNzYWdlIn0seyJjcmVhdGVkX2F0IjoxNzk2NTcwODY2Nzc2LCJkYXRhIjp7ImNoYW5uZWwiOiJyZWMtYmF0Y2gtbXhienc2cXQiLCJldmVudF9pZCI6Im1zZ191c18wMU05NVdCUlpDSFo1WEdKMTQ0QktFMVdXRF8wMU05NVpGUzJSNEhaMzYxRjZETVRWQ0ZQRSIsInBheWxvYWRfYmFzZTY0IjoiWW1GMFkyZ2dNZz09Iiwic2VnbWVudCI6ImRlZmF1bHQiLCJ0aW1lc3RhbXAiOjE3OTY1NzA4NjY3NzYsInRva2VuX3JlZmVyZW5jZSI6InRrci04Nmx0YXZkQWZkenFhc2E1MmZaTlRPTHcxdVh0cmphdWUifSwiaWQiOiJldnRfMDFNOTVaRlMyUjNRS0RUNzJHVlpIVEUxMkgiLCJ0eXBlIjoibWVzc2FnZSJ9XX0=",
+    "now": 1796573460,
+    "expect": "valid"
+  },
+  {
+    "name": "real-realtime-presence-join",
+    "description": "A real body from the realtime exporter for a WebSocket client that subscribes to the segment chat verifies when now equals t.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796573520,v1=ea589192fa46c6c421ab7ff81d0b6b2687e4895244c4ccfec691113fe14c22d7",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4Njc5NDQsImRhdGEiOnsiY2hhbm5lbCI6InJlYy13cy1teGJ6dzZxdCIsImNvbm5lY3Rpb25faWQiOiIwMU05NVpGU1E4Qk5NTTM0NE1KWjhTV0tBQS0xNzk2NTcwODY3NDMyLXJlY29yZGVyIiwic2VnbWVudCI6ImNoYXQiLCJ0b2tlbl9yZWZlcmVuY2UiOiJyZWNvcmRlci13cyJ9LCJpZCI6ImV2dF8wMU05NVpGVDc4U1BaQjk5MFRTNlpOVzcwRiIsInR5cGUiOiJwcmVzZW5jZS5qb2luIn1dfQ==",
+    "now": 1796573520,
+    "expect": "valid"
+  },
+  {
+    "name": "real-realtime-websocket-publish",
+    "description": "A real body from the realtime exporter for one WebSocket publish with a text payload verifies when now equals t.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796573580,v1=90e8080c84d213fc36fff1aad12a00db17bb185351468a40606de3e5f76569b0",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4Njk0NTUsImRhdGEiOnsiY2hhbm5lbCI6InJlYy13cy1teGJ6dzZxdCIsImV2ZW50X2lkIjoibXNnX19qc192MS4xLjJfX2E3ZDY0NGI5NzRlZDg2Y2VlNmI0ZGRjNzFlZjdhMjJmIiwicGF5bG9hZF9iYXNlNjQiOiJhR1ZzYkc4Z1puSnZiU0JoSUZkbFlsTnZZMnRsZEE9PSIsInNlZ21lbnQiOiJjaGF0IiwidGltZXN0YW1wIjoxNzk2NTcwODY5NDU1LCJ0b2tlbl9yZWZlcmVuY2UiOiJyZWNvcmRlci13cyJ9LCJpZCI6ImV2dF8wMU05NVpGVlBGS1hIUDJQRFlOODBXRFZENSIsInR5cGUiOiJtZXNzYWdlIn1dfQ==",
+    "now": 1796573580,
+    "expect": "valid"
+  },
+  {
+    "name": "real-realtime-presence-leave",
+    "description": "A real body from the realtime exporter for a WebSocket client that closes its channel (presence.leave for default and chat in one batch) verifies when now equals t.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796573640,v1=8c00acb7db5aaea49e1186fba8a3ed4b9d720813e9ef14fd00f23eec0b9d3e7a",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NzA5NzAsImRhdGEiOnsiY2hhbm5lbCI6InJlYy13cy1teGJ6dzZxdCIsImNvbm5lY3Rpb25faWQiOiIwMU05NVpGU1E4Qk5NTTM0NE1KWjhTV0tBQS0xNzk2NTcwODY3NDMyLXJlY29yZGVyIiwic2VnbWVudCI6ImRlZmF1bHQiLCJ0b2tlbl9yZWZlcmVuY2UiOiJyZWNvcmRlci13cyJ9LCJpZCI6ImV2dF8wMU05NVpGWDVUMUMwMlJLSDc5MFA2NFFGOCIsInR5cGUiOiJwcmVzZW5jZS5sZWF2ZSJ9LHsiY3JlYXRlZF9hdCI6MTc5NjU3MDg3MDk3MSwiZGF0YSI6eyJjaGFubmVsIjoicmVjLXdzLW14Ynp3NnF0IiwiY29ubmVjdGlvbl9pZCI6IjAxTTk1WkZTUThCTk1NMzQ0TUpaOFNXS0FBLTE3OTY1NzA4Njc0MzItcmVjb3JkZXIiLCJzZWdtZW50IjoiY2hhdCIsInRva2VuX3JlZmVyZW5jZSI6InJlY29yZGVyLXdzIn0sImlkIjoiZXZ0XzAxTTk1WkZYNVY4MUVBNDhRR0tXWjBKM1FSIiwidHlwZSI6InByZXNlbmNlLmxlYXZlIn1dfQ==",
+    "now": 1796573640,
+    "expect": "valid"
+  },
+  {
+    "name": "real-realtime-channel-stop",
+    "description": "A real body from the realtime exporter for a channel that stops after its last HTTP publish with no connection (channel.inactive) verifies when now equals t.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796573700,v1=1db6d0b1c7fb5326af64502a3b113654184439e962338ca1a7767f2cdf93cbe2",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzEwOTY5MjUsImRhdGEiOnsiY2hhbm5lbCI6InJlYy10ZXh0LW14Ynp3NnF0Iiwibm9kZV9pZCI6InVzXzAxTTk1V0JSWkNIWjVYR0oxNDRCS0UxV1dEIiwicmVnaW9uIjoidXMifSwiaWQiOiJldnRfMDFNOTVaUFNUWDNDRUhTQ01CR1JHVE1ORU0iLCJ0eXBlIjoiY2hhbm5lbC5pbmFjdGl2ZSJ9XX0=",
+    "now": 1796573700,
+    "expect": "valid"
+  },
+  {
+    "name": "valid-second-send",
+    "description": "A second send of the same body with t one second later verifies.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796576401,v1=d1a410a7d0bbb9cdf00b25351068fbbad86ee898d0ffae2f8bd71ae2aee1cc17",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NTkwNjAsImRhdGEiOnsiY2hhbm5lbCI6InJlYy10ZXh0LW14Ynp3NnF0IiwiZXZlbnRfaWQiOiJyZWMtdGV4dC1teGJ6dzZxdCIsInBheWxvYWRfYmFzZTY0IjoiZXlKdmNtUmxjaUk2TkRJc0luTjBZWFIxY3lJNkluTm9hWEJ3WldRaUxDSnViM1JsSWpvaVkyRm13NmtnNHBpVkluMD0iLCJzZWdtZW50IjoiY2hhdCIsInRpbWVzdGFtcCI6MTc5NjU3MDg1OTA1OCwidG9rZW5fcmVmZXJlbmNlIjoidGtyLTg5MTN4VGo2eHlpa01zTDBiMUZJbFBaNk83czhpeUltUCJ9LCJpZCI6ImV2dF8wMU05NVpGSEhNWjRHWVJLWjFYOU1RWlg4QSIsInR5cGUiOiJtZXNzYWdlIn1dfQ==",
+    "now": 1796576401,
+    "expect": "valid"
+  },
+  {
+    "name": "valid-unknown-item-and-two-v1",
+    "description": "An unknown item comes first and the second of two v1 items is correct, so the delivery verifies.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "foo=bar,t=1796576400,v1=fed8df2416f47b73ca2f653da8c7f74ce4c9e8a71b3df5bfad9a460c471aadda,v1=3e7e9e0a2c3f648fe5d5f7471688a161ee744f4afb4872ad90d75c2eb1e9197e",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NTkwNjAsImRhdGEiOnsiY2hhbm5lbCI6InJlYy10ZXh0LW14Ynp3NnF0IiwiZXZlbnRfaWQiOiJyZWMtdGV4dC1teGJ6dzZxdCIsInBheWxvYWRfYmFzZTY0IjoiZXlKdmNtUmxjaUk2TkRJc0luTjBZWFIxY3lJNkluTm9hWEJ3WldRaUxDSnViM1JsSWpvaVkyRm13NmtnNHBpVkluMD0iLCJzZWdtZW50IjoiY2hhdCIsInRpbWVzdGFtcCI6MTc5NjU3MDg1OTA1OCwidG9rZW5fcmVmZXJlbmNlIjoidGtyLTg5MTN4VGo2eHlpa01zTDBiMUZJbFBaNk83czhpeUltUCJ9LCJpZCI6ImV2dF8wMU05NVpGSEhNWjRHWVJLWjFYOU1RWlg4QSIsInR5cGUiOiJtZXNzYWdlIn1dfQ==",
+    "now": 1796576400,
+    "expect": "valid"
+  },
+  {
+    "name": "valid-now-at-t-plus-300",
+    "description": "The clock is exactly 300 seconds after t, which is at the tolerance.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796576400,v1=3e7e9e0a2c3f648fe5d5f7471688a161ee744f4afb4872ad90d75c2eb1e9197e",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NTkwNjAsImRhdGEiOnsiY2hhbm5lbCI6InJlYy10ZXh0LW14Ynp3NnF0IiwiZXZlbnRfaWQiOiJyZWMtdGV4dC1teGJ6dzZxdCIsInBheWxvYWRfYmFzZTY0IjoiZXlKdmNtUmxjaUk2TkRJc0luTjBZWFIxY3lJNkluTm9hWEJ3WldRaUxDSnViM1JsSWpvaVkyRm13NmtnNHBpVkluMD0iLCJzZWdtZW50IjoiY2hhdCIsInRpbWVzdGFtcCI6MTc5NjU3MDg1OTA1OCwidG9rZW5fcmVmZXJlbmNlIjoidGtyLTg5MTN4VGo2eHlpa01zTDBiMUZJbFBaNk83czhpeUltUCJ9LCJpZCI6ImV2dF8wMU05NVpGSEhNWjRHWVJLWjFYOU1RWlg4QSIsInR5cGUiOiJtZXNzYWdlIn1dfQ==",
+    "now": 1796576700,
+    "expect": "valid"
+  },
+  {
+    "name": "valid-now-at-t-minus-300",
+    "description": "The clock is exactly 300 seconds before t, which is at the tolerance.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796576400,v1=3e7e9e0a2c3f648fe5d5f7471688a161ee744f4afb4872ad90d75c2eb1e9197e",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NTkwNjAsImRhdGEiOnsiY2hhbm5lbCI6InJlYy10ZXh0LW14Ynp3NnF0IiwiZXZlbnRfaWQiOiJyZWMtdGV4dC1teGJ6dzZxdCIsInBheWxvYWRfYmFzZTY0IjoiZXlKdmNtUmxjaUk2TkRJc0luTjBZWFIxY3lJNkluTm9hWEJ3WldRaUxDSnViM1JsSWpvaVkyRm13NmtnNHBpVkluMD0iLCJzZWdtZW50IjoiY2hhdCIsInRpbWVzdGFtcCI6MTc5NjU3MDg1OTA1OCwidG9rZW5fcmVmZXJlbmNlIjoidGtyLTg5MTN4VGo2eHlpa01zTDBiMUZJbFBaNk83czhpeUltUCJ9LCJpZCI6ImV2dF8wMU05NVpGSEhNWjRHWVJLWjFYOU1RWlg4QSIsInR5cGUiOiJtZXNzYWdlIn1dfQ==",
+    "now": 1796576100,
+    "expect": "valid"
+  },
+  {
+    "name": "mismatch-batch-body-serialized-again",
+    "description": "The receiver parsed the batch body and serialized it again with an indent, so the bytes are not the signed bytes.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796576400,v1=c4ddd32f8e59f2084ae04db51951c74ec0b6e208d662e03e56d8c403199568cb",
+    "body_base64": "ewogICJldmVudHMiOiBbCiAgICB7CiAgICAgICJjcmVhdGVkX2F0IjogMTc5NjU3MDg2Njc3NSwKICAgICAgImRhdGEiOiB7CiAgICAgICAgImNoYW5uZWwiOiAicmVjLWJhdGNoLW14Ynp3NnF0IiwKICAgICAgICAiZXZlbnRfaWQiOiAibXNnX3VzXzAxTTk1V0JSWkNIWjVYR0oxNDRCS0UxV1dEXzAxTTk1WkZTMkswQ1JIWVJKQjFGUUhCTU0zIiwKICAgICAgICAicGF5bG9hZF9iYXNlNjQiOiAiWW1GMFkyZ2dNUT09IiwKICAgICAgICAic2VnbWVudCI6ICJkZWZhdWx0IiwKICAgICAgICAidGltZXN0YW1wIjogMTc5NjU3MDg2Njc3MiwKICAgICAgICAidG9rZW5fcmVmZXJlbmNlIjogInRrci04OUpkV2RRdlFtTHJOTE1ERFltVklrajdiQlpSazV5U2MiCiAgICAgIH0sCiAgICAgICJpZCI6ICJldnRfMDFNOTVaRlMyUTBHTTJFNzVIVlFNQVMzVjYiLAogICAgICAidHlwZSI6ICJtZXNzYWdlIgogICAgfSwKICAgIHsKICAgICAgImNyZWF0ZWRfYXQiOiAxNzk2NTcwODY2Nzc2LAogICAgICAiZGF0YSI6IHsKICAgICAgICAiY2hhbm5lbCI6ICJyZWMtYmF0Y2gtbXhienc2cXQiLAogICAgICAgICJldmVudF9pZCI6ICJtc2dfdXNfMDFNOTVXQlJaQ0haNVhHSjE0NEJLRTFXV0RfMDFNOTVaRlMyTjZHMkNaNDZTSEpOWldHN1ciLAogICAgICAgICJwYXlsb2FkX2Jhc2U2NCI6ICJZbUYwWTJnZ013PT0iLAogICAgICAgICJzZWdtZW50IjogImRlZmF1bHQiLAogICAgICAgICJ0aW1lc3RhbXAiOiAxNzk2NTcwODY2NzczLAogICAgICAgICJ0b2tlbl9yZWZlcmVuY2UiOiAidGtyLThrRlo2eVpacHcyNlB2OTVHOVB3QkIwY2R5Wk1XU1h6YSIKICAgICAgfSwKICAgICAgImlkIjogImV2dF8wMU05NVpGUzJSU0U2UFdWV0pGQzExUUg1USIsCiAgICAgICJ0eXBlIjogIm1lc3NhZ2UiCiAgICB9LAogICAgewogICAgICAiY3JlYXRlZF9hdCI6IDE3OTY1NzA4NjY3NzYsCiAgICAgICJkYXRhIjogewogICAgICAgICJjaGFubmVsIjogInJlYy1iYXRjaC1teGJ6dzZxdCIsCiAgICAgICAgImV2ZW50X2lkIjogIm1zZ191c18wMU05NVdCUlpDSFo1WEdKMTQ0QktFMVdXRF8wMU05NVpGUzJSRFAxR05CMlNZOVlIQlhHViIsCiAgICAgICAgInBheWxvYWRfYmFzZTY0IjogIlltRjBZMmdnTlE9PSIsCiAgICAgICAgInNlZ21lbnQiOiAiZGVmYXVsdCIsCiAgICAgICAgInRpbWVzdGFtcCI6IDE3OTY1NzA4NjY3NzYsCiAgICAgICAgInRva2VuX3JlZmVyZW5jZSI6ICJ0a3ItOGJSYTIxc01UcUN6VDQ0TXZETEpSdms5aTh4OU9IZWVJIgogICAgICB9LAogICAgICAiaWQiOiAiZXZ0XzAxTTk1WkZTMlIwSEZSNTZDTVBFNVNFQ0s4IiwKICAgICAgInR5cGUiOiAibWVzc2FnZSIKICAgIH0sCiAgICB7CiAgICAgICJjcmVhdGVkX2F0IjogMTc5NjU3MDg2Njc3NiwKICAgICAgImRhdGEiOiB7CiAgICAgICAgImNoYW5uZWwiOiAicmVjLWJhdGNoLW14Ynp3NnF0IiwKICAgICAgICAiZXZlbnRfaWQiOiAibXNnX3VzXzAxTTk1V0JSWkNIWjVYR0oxNDRCS0UxV1dEXzAxTTk1WkZTMlJURVY5OEYzTUIxS1hKMkZGIiwKICAgICAgICAicGF5bG9hZF9iYXNlNjQiOiAiWW1GMFkyZ2dOQT09IiwKICAgICAgICAic2VnbWVudCI6ICJkZWZhdWx0IiwKICAgICAgICAidGltZXN0YW1wIjogMTc5NjU3MDg2Njc3NiwKICAgICAgICAidG9rZW5fcmVmZXJlbmNlIjogInRrci04ek83WG10ekgzelpaZnRWUnVMNjFDUlhwRmp3NGFrZUsiCiAgICAgIH0sCiAgICAgICJpZCI6ICJldnRfMDFNOTVaRlMyUk0xWDYzRjAwUUdYNVpNUDYiLAogICAgICAidHlwZSI6ICJtZXNzYWdlIgogICAgfSwKICAgIHsKICAgICAgImNyZWF0ZWRfYXQiOiAxNzk2NTcwODY2Nzc2LAogICAgICAiZGF0YSI6IHsKICAgICAgICAiY2hhbm5lbCI6ICJyZWMtYmF0Y2gtbXhienc2cXQiLAogICAgICAgICJldmVudF9pZCI6ICJtc2dfdXNfMDFNOTVXQlJaQ0haNVhHSjE0NEJLRTFXV0RfMDFNOTVaRlMyUjRIWjM2MUY2RE1UVkNGUEUiLAogICAgICAgICJwYXlsb2FkX2Jhc2U2NCI6ICJZbUYwWTJnZ01nPT0iLAogICAgICAgICJzZWdtZW50IjogImRlZmF1bHQiLAogICAgICAgICJ0aW1lc3RhbXAiOiAxNzk2NTcwODY2Nzc2LAogICAgICAgICJ0b2tlbl9yZWZlcmVuY2UiOiAidGtyLTg2bHRhdmRBZmR6cWFzYTUyZlpOVE9MdzF1WHRyamF1ZSIKICAgICAgfSwKICAgICAgImlkIjogImV2dF8wMU05NVpGUzJSM1FLRFQ3MkdWWkhURTEySCIsCiAgICAgICJ0eXBlIjogIm1lc3NhZ2UiCiAgICB9CiAgXQp9",
+    "now": 1796576400,
+    "expect": "signature_mismatch"
+  },
+  {
+    "name": "mismatch-one-body-byte-changed",
+    "description": "One byte of the body is different from the signed body.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796576400,v1=3e7e9e0a2c3f648fe5d5f7471688a161ee744f4afb4872ad90d75c2eb1e9197e",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NTkwNjAsImRhdGEiOnsiY2hhbm5lbCI6InJlYy10ZXh0LW14Ynp3NnF0IiwiZXZlbnRfaWQiOiJyZWMtdGV4dC1teGJ6dzZxdCIsInBheWxvYWRfYmFzZTY0IjoiZXlKdmNtUmxjaUk2TkRJc0luTjBZWFIxY3lJNkluTm9hWEJ3WldRaUxDSnViM1JsSWpvaVkyRm13NmtnNHBpVkluMD0iLCJzZWdtZW50IjoiY2hhdCIsInRpbWVzdGFtcCI6MTc5NjU3MDg1OTA1OCwidG9rZW5fcmVmZXJlbmNlIjoidGtyLTg5MTN4VGo2eHlpa01zTDBiMUZJbFBaNk83czhpeUltUCJ9LCJpZCI6ImV2dF8wMU05NVpGSEhNWjRHWVJLWjFYOU1RWlg4QSIsInR5cGUiOiJtZXNzYWdmIn1dfQ==",
+    "now": 1796576400,
+    "expect": "signature_mismatch"
+  },
+  {
+    "name": "mismatch-api-key-signing-secret",
+    "description": "The receiver uses the signing secret of an API key instead of the secret of the webhook endpoint.",
+    "secret": "sk_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796576400,v1=3e7e9e0a2c3f648fe5d5f7471688a161ee744f4afb4872ad90d75c2eb1e9197e",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NTkwNjAsImRhdGEiOnsiY2hhbm5lbCI6InJlYy10ZXh0LW14Ynp3NnF0IiwiZXZlbnRfaWQiOiJyZWMtdGV4dC1teGJ6dzZxdCIsInBheWxvYWRfYmFzZTY0IjoiZXlKdmNtUmxjaUk2TkRJc0luTjBZWFIxY3lJNkluTm9hWEJ3WldRaUxDSnViM1JsSWpvaVkyRm13NmtnNHBpVkluMD0iLCJzZWdtZW50IjoiY2hhdCIsInRpbWVzdGFtcCI6MTc5NjU3MDg1OTA1OCwidG9rZW5fcmVmZXJlbmNlIjoidGtyLTg5MTN4VGo2eHlpa01zTDBiMUZJbFBaNk83czhpeUltUCJ9LCJpZCI6ImV2dF8wMU05NVpGSEhNWjRHWVJLWjFYOU1RWlg4QSIsInR5cGUiOiJtZXNzYWdlIn1dfQ==",
+    "now": 1796576400,
+    "expect": "signature_mismatch"
+  },
+  {
+    "name": "mismatch-header-of-another-delivery",
+    "description": "The header of the test event delivery comes with the binary message body.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796576400,v1=b81f0d7bc4d73ec14b25c9d53ec2653ac3cb0d923ec492b3dc7e970dec0fab09",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NjE1OTEsImRhdGEiOnsiY2hhbm5lbCI6InJlYy1iaW5hcnktbXhienc2cXQiLCJldmVudF9pZCI6Im1zZ191c18wMU05NVdCUlpDSFo1WEdKMTQ0QktFMVdXRF8wMU05NVpGTTBQMThWWjBCR0M1UEUwNFoxVyIsInBheWxvYWRfYmFzZTY0IjoiQUovL2V3bz0iLCJzZWdtZW50IjoiZGVmYXVsdCIsInRpbWVzdGFtcCI6MTc5NjU3MDg2MTU5MCwidG9rZW5fcmVmZXJlbmNlIjoidGtyLThZdDZ6cXNONkg5WE9heVZCbzl1Q0FtOTduNDBYMzdYUCJ9LCJpZCI6ImV2dF8wMU05NVpGTTBRMzdLMTREVzVLOTZDS1haMCIsInR5cGUiOiJtZXNzYWdlIn1dfQ==",
+    "now": 1796576400,
+    "expect": "signature_mismatch"
+  },
+  {
+    "name": "outside-tolerance-now-at-t-plus-301",
+    "description": "The clock is 301 seconds after t, which is past the tolerance.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796576400,v1=3e7e9e0a2c3f648fe5d5f7471688a161ee744f4afb4872ad90d75c2eb1e9197e",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NTkwNjAsImRhdGEiOnsiY2hhbm5lbCI6InJlYy10ZXh0LW14Ynp3NnF0IiwiZXZlbnRfaWQiOiJyZWMtdGV4dC1teGJ6dzZxdCIsInBheWxvYWRfYmFzZTY0IjoiZXlKdmNtUmxjaUk2TkRJc0luTjBZWFIxY3lJNkluTm9hWEJ3WldRaUxDSnViM1JsSWpvaVkyRm13NmtnNHBpVkluMD0iLCJzZWdtZW50IjoiY2hhdCIsInRpbWVzdGFtcCI6MTc5NjU3MDg1OTA1OCwidG9rZW5fcmVmZXJlbmNlIjoidGtyLTg5MTN4VGo2eHlpa01zTDBiMUZJbFBaNk83czhpeUltUCJ9LCJpZCI6ImV2dF8wMU05NVpGSEhNWjRHWVJLWjFYOU1RWlg4QSIsInR5cGUiOiJtZXNzYWdlIn1dfQ==",
+    "now": 1796576701,
+    "expect": "timestamp_outside_tolerance"
+  },
+  {
+    "name": "outside-tolerance-now-at-t-minus-301",
+    "description": "The clock is 301 seconds before t, which is past the tolerance.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796576400,v1=3e7e9e0a2c3f648fe5d5f7471688a161ee744f4afb4872ad90d75c2eb1e9197e",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NTkwNjAsImRhdGEiOnsiY2hhbm5lbCI6InJlYy10ZXh0LW14Ynp3NnF0IiwiZXZlbnRfaWQiOiJyZWMtdGV4dC1teGJ6dzZxdCIsInBheWxvYWRfYmFzZTY0IjoiZXlKdmNtUmxjaUk2TkRJc0luTjBZWFIxY3lJNkluTm9hWEJ3WldRaUxDSnViM1JsSWpvaVkyRm13NmtnNHBpVkluMD0iLCJzZWdtZW50IjoiY2hhdCIsInRpbWVzdGFtcCI6MTc5NjU3MDg1OTA1OCwidG9rZW5fcmVmZXJlbmNlIjoidGtyLTg5MTN4VGo2eHlpa01zTDBiMUZJbFBaNk83czhpeUltUCJ9LCJpZCI6ImV2dF8wMU05NVpGSEhNWjRHWVJLWjFYOU1RWlg4QSIsInR5cGUiOiJtZXNzYWdlIn1dfQ==",
+    "now": 1796576099,
+    "expect": "timestamp_outside_tolerance"
+  },
+  {
+    "name": "mismatch-old-t-and-wrong-signature",
+    "description": "The t is one hour old and the signature is wrong, and the signature check comes first.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796576400,v1=fed8df2416f47b73ca2f653da8c7f74ce4c9e8a71b3df5bfad9a460c471aadda",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NTkwNjAsImRhdGEiOnsiY2hhbm5lbCI6InJlYy10ZXh0LW14Ynp3NnF0IiwiZXZlbnRfaWQiOiJyZWMtdGV4dC1teGJ6dzZxdCIsInBheWxvYWRfYmFzZTY0IjoiZXlKdmNtUmxjaUk2TkRJc0luTjBZWFIxY3lJNkluTm9hWEJ3WldRaUxDSnViM1JsSWpvaVkyRm13NmtnNHBpVkluMD0iLCJzZWdtZW50IjoiY2hhdCIsInRpbWVzdGFtcCI6MTc5NjU3MDg1OTA1OCwidG9rZW5fcmVmZXJlbmNlIjoidGtyLTg5MTN4VGo2eHlpa01zTDBiMUZJbFBaNk83czhpeUltUCJ9LCJpZCI6ImV2dF8wMU05NVpGSEhNWjRHWVJLWjFYOU1RWlg4QSIsInR5cGUiOiJtZXNzYWdlIn1dfQ==",
+    "now": 1796580000,
+    "expect": "signature_mismatch"
+  },
+  {
+    "name": "malformed-empty-header",
+    "description": "The signature header is an empty string.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NTkwNjAsImRhdGEiOnsiY2hhbm5lbCI6InJlYy10ZXh0LW14Ynp3NnF0IiwiZXZlbnRfaWQiOiJyZWMtdGV4dC1teGJ6dzZxdCIsInBheWxvYWRfYmFzZTY0IjoiZXlKdmNtUmxjaUk2TkRJc0luTjBZWFIxY3lJNkluTm9hWEJ3WldRaUxDSnViM1JsSWpvaVkyRm13NmtnNHBpVkluMD0iLCJzZWdtZW50IjoiY2hhdCIsInRpbWVzdGFtcCI6MTc5NjU3MDg1OTA1OCwidG9rZW5fcmVmZXJlbmNlIjoidGtyLTg5MTN4VGo2eHlpa01zTDBiMUZJbFBaNk83czhpeUltUCJ9LCJpZCI6ImV2dF8wMU05NVpGSEhNWjRHWVJLWjFYOU1RWlg4QSIsInR5cGUiOiJtZXNzYWdlIn1dfQ==",
+    "now": 1796576400,
+    "expect": "malformed_header"
+  },
+  {
+    "name": "malformed-no-v1",
+    "description": "The signature header has a t item and no v1 item.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796576400",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NTkwNjAsImRhdGEiOnsiY2hhbm5lbCI6InJlYy10ZXh0LW14Ynp3NnF0IiwiZXZlbnRfaWQiOiJyZWMtdGV4dC1teGJ6dzZxdCIsInBheWxvYWRfYmFzZTY0IjoiZXlKdmNtUmxjaUk2TkRJc0luTjBZWFIxY3lJNkluTm9hWEJ3WldRaUxDSnViM1JsSWpvaVkyRm13NmtnNHBpVkluMD0iLCJzZWdtZW50IjoiY2hhdCIsInRpbWVzdGFtcCI6MTc5NjU3MDg1OTA1OCwidG9rZW5fcmVmZXJlbmNlIjoidGtyLTg5MTN4VGo2eHlpa01zTDBiMUZJbFBaNk83czhpeUltUCJ9LCJpZCI6ImV2dF8wMU05NVpGSEhNWjRHWVJLWjFYOU1RWlg4QSIsInR5cGUiOiJtZXNzYWdlIn1dfQ==",
+    "now": 1796576400,
+    "expect": "malformed_header"
+  },
+  {
+    "name": "malformed-uppercase-v1",
+    "description": "The v1 value has uppercase hexadecimal letters.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796576400,v1=3E7E9E0A2C3F648FE5D5F7471688A161EE744F4AFB4872AD90D75C2EB1E9197E",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NTkwNjAsImRhdGEiOnsiY2hhbm5lbCI6InJlYy10ZXh0LW14Ynp3NnF0IiwiZXZlbnRfaWQiOiJyZWMtdGV4dC1teGJ6dzZxdCIsInBheWxvYWRfYmFzZTY0IjoiZXlKdmNtUmxjaUk2TkRJc0luTjBZWFIxY3lJNkluTm9hWEJ3WldRaUxDSnViM1JsSWpvaVkyRm13NmtnNHBpVkluMD0iLCJzZWdtZW50IjoiY2hhdCIsInRpbWVzdGFtcCI6MTc5NjU3MDg1OTA1OCwidG9rZW5fcmVmZXJlbmNlIjoidGtyLTg5MTN4VGo2eHlpa01zTDBiMUZJbFBaNk83czhpeUltUCJ9LCJpZCI6ImV2dF8wMU05NVpGSEhNWjRHWVJLWjFYOU1RWlg4QSIsInR5cGUiOiJtZXNzYWdlIn1dfQ==",
+    "now": 1796576400,
+    "expect": "malformed_header"
+  },
+  {
+    "name": "malformed-space-after-comma",
+    "description": "The signature header has a space after the comma.",
+    "secret": "whsec_EXAMPLE0example0EXAMPLE0example0",
+    "signature_header": "t=1796576400, v1=3e7e9e0a2c3f648fe5d5f7471688a161ee744f4afb4872ad90d75c2eb1e9197e",
+    "body_base64": "eyJldmVudHMiOlt7ImNyZWF0ZWRfYXQiOjE3OTY1NzA4NTkwNjAsImRhdGEiOnsiY2hhbm5lbCI6InJlYy10ZXh0LW14Ynp3NnF0IiwiZXZlbnRfaWQiOiJyZWMtdGV4dC1teGJ6dzZxdCIsInBheWxvYWRfYmFzZTY0IjoiZXlKdmNtUmxjaUk2TkRJc0luTjBZWFIxY3lJNkluTm9hWEJ3WldRaUxDSnViM1JsSWpvaVkyRm13NmtnNHBpVkluMD0iLCJzZWdtZW50IjoiY2hhdCIsInRpbWVzdGFtcCI6MTc5NjU3MDg1OTA1OCwidG9rZW5fcmVmZXJlbmNlIjoidGtyLTg5MTN4VGo2eHlpa01zTDBiMUZJbFBaNk83czhpeUltUCJ9LCJpZCI6ImV2dF8wMU05NVpGSEhNWjRHWVJLWjFYOU1RWlg4QSIsInR5cGUiOiJtZXNzYWdlIn1dfQ==",
+    "now": 1796576400,
+    "expect": "malformed_header"
+  }
+]
