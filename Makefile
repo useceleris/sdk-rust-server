@@ -5,8 +5,8 @@
 #                each without and with the http-publish feature
 #   make live    the acceptance suites against a real Celeris stack, from .env
 #
-# Releasing is `cargo publish`, after the client version that this crate needs
-# is published. Nothing here does it.
+# The Release workflow publishes the crate, after the client version that this
+# crate needs is published; see docs/release.md.
 
 .PHONY: check live
 
