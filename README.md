@@ -27,7 +27,7 @@ To publish over HTTP, turn on the `http-publish` feature. It is off by default. 
 
 ```toml
 [dependencies]
-useceleris-server = { version = "1", features = ["http-publish"] }
+useceleris-server = { version = "2", features = ["http-publish"] }
 ```
 
 ## Sign credentials
